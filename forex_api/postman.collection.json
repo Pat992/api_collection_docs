@@ -47,7 +47,7 @@
                 "trader"
               ],
               "query": [],
-              "raw": "{{baseUrl}}/v2/sentiment/trader?symbols=eurusd;USDJPY"
+              "raw": "{{baseUrl}}/v2/sentiment/trader"
             }
           },
           "response": [
@@ -98,7 +98,7 @@
                     "trader"
                   ],
                   "query": [],
-                  "raw": "{{baseUrl}}/v2/sentiment/trader?symbols=eurusd;USDJPY"
+                  "raw": "{{baseUrl}}/v2/sentiment/trader"
                 }
               },
               "status": "OK"
@@ -303,7 +303,7 @@
           ]
         },
         {
-          "description": "Get upcoming news and economic events.",
+          "description": "Get economic calendar events with dates, currencies, volatility, and actual, consensus, and previous values.",
           "name": "Economic Calendar",
           "request": {
             "body": {},

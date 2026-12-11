@@ -3,197 +3,36 @@
 This API allows you to discover employment opportunities from various providers, as well as income information.
 
 ## Table of contents
-- 1 Job search Bing
-	- 1.1 Search and list jobs
-	- 1.2 Get job details
-- 2 Job search Indeed
-	- 2.1 Search and list jobs
-	- 2.2 Get job details
-- 3 Job search LinkedIn
-	- 3.1 Search and list jobs
-	- 3.2 Get job details
-	- 3.3 Search and list organization IDs
-- 4 Job search Xing
-	- 4.1 Search and list jobs
-	- 4.2 Get job details
+- 1 Job search Indeed
+	- 1.1 Search Indeed jobs
+	- 1.2 Get Indeed job details
+- 2 Job search Naukri
+	- 2.1 Search Naukri jobs
+	- 2.2 Get Naukri job details
+- 3 Job search Xing
+	- 3.1 Search Xing jobs
+	- 3.2 Get Xing job details
+- 4 Job search LinkedIn
+	- 4.1 Search LinkedIn jobs
+	- 4.2 Get LinkedIn job details
+	- 4.3 Search and list organization IDs
+	- 4.4 Search and list Geo IDs
 - 5 Salary range
 	- 5.1 Get job titles
 	- 5.2 Get job salaries
-- 6 Errors and warnings
-	- 6.1 Errors
-	- 6.2 Warnings
+- 6 Job search Bing
+	- 6.1 Search Bing jobs
+	- 6.2 Get Bing job details
+- 7 Errors and warnings
+	- 7.1 Errors
+	- 7.2 Warnings
 
 
-## 1 Job search Bing
+## 1 Job search Indeed
 
-### 1.1 Search and list jobs
+### 1.1 Search Indeed jobs
 
-Get a list of jobs, use the `/v2/bing/get` for more information on a specific job.
-
-**URL:** `/v2/bing/search`
-
-#### Request parameters
-
-| key | type | allowedValues | description | isRequired | example |
-| --- | ---| --- | --- | --- | --- |
-| query | string | - | **Optional**<br>Keywords, job-title, company-name, position or any other relevant search-query. | false | Java |
-| location | string | - | **Required if token is not set**<br>Location of the job offer, like country or city in any combination. | true | Switzerland |
-| datePosted | string | week, day or empty | **Optional**<br>The maximum age of when a result was added to Bing, will return everything by default.<br>**Allowed values**<br>week, day or empty | false | week |
-| employmentTypes | string | contractor, fulltime, parttime or temporary | **Optional**<br>Filter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.<br>**Allowed values**<br>contractor, fulltime, parttime or temporary separated by a semicolon (;) | false | contractor;fulltime;parttime;temporary |
-| remoteOnly | boolean | true or false | **Optional**<br>Boolean to get only remote-jobs, will default to `false` if not set.<br>**Allowed values**<br>true or false | false | false |
-| token | string | - | **Optional**<br>Pagination token from previous response as the `meta.nextToken` to get the next batch of results. | false |  |
-
-
-#### Request example
-
-```
-/v2/bing/search?location=zurich&query=java&datePosted=day
-```
-
-#### Example response
-
-```json
-{
-  "data": [
-    {
-      "company": "ETHjuniors",
-      "employmentType": "Full-time",
-      "id": "LTg3NDcyOTQ2Mi5SZXRybw==",
-      "image": "https://th.bing.com/th/id/OJA.-1678676695NS?w=24&h=24&o=6&pid=JobAns",
-      "jobProvider": "Jobrapido",
-      "location": "Zug, ZG",
-      "postedTimeAgo": "6 November",
-      "title": "Flutter Developer"
-    },
-    {
-      "company": "ETHjuniors",
-      "employmentType": "",
-      "id": "LTE0OTkxMjc1MDUuUmV0cm8=",
-      "image": "https://th.bing.com/th/id/OJA.-1678676695NS?w=24&h=24&o=6&pid=JobAns",
-      "jobProvider": "Bebee::Jobrapido",
-      "location": "Zug, ZG",
-      "postedTimeAgo": "6 November",
-      "title": "Flutter Developer"
-    },
-    {
-      "company": "Circleup",
-      "employmentType": "Full-time",
-      "id": "NzMzOTA3MzkyLlJldHJv",
-      "image": "",
-      "jobProvider": "Jobrapido",
-      "location": "Bern, BE",
-      "postedTimeAgo": "17 October",
-      "title": "Lead Full-Stack SW Engineer & Partner (Base Salary & Equity) - (Django & Flutter/React)"
-    },
-    {
-      "company": "Pixel Plus AG",
-      "employmentType": "",
-      "id": "NjY1NTMzMDQzLlJldHJv",
-      "image": "https://th.bing.com/th/id/OJA.1654796514NS?w=24&h=24&o=6&pid=JobAns",
-      "jobProvider": "Bebee",
-      "location": "ZH",
-      "postedTimeAgo": "1 day ago",
-      "title": "Flutter Developer For Finance App"
-    }
-  ],
-  "meta": {
-    "position": 0,
-    "count": 18,
-    "nextToken": "dD0yNDhDMkM1OTc.."
-  },
-  "_links": {
-    "self": "/v2/bing/search?location=switzerland&query=flutter",
-    "next": "/v2/bing/search?token=dD0yNDhDMkM1OTc.."
-  },
-  "errors": [],
-  "warnings": [],
-  "hasError": false,
-  "hasWarning": false
-}
-
-```
-
-### Pagination
-
-To get the next batch of results the `meta.nextToken` from the response can be used.
-For how the request should look, the `_links.next` gives an example.
-
-Generally the other URL-parameters can be left out if the `token` is set, but it will work even when the other
-parameters are present.
-
-#### nextToken example from response:
-
-```json
-{
-  "data": [],
-  "meta": {
-    "nextToken": "dG9rZW49ODY5ODU..."
-  },
-  "_links": {
-    "next": "/v2/bing/search?token=dG9rZW49ODY5ODU..."
-  },
-  "errors": [],
-  "warnings": [],
-  "hasError": false,
-  "hasWarning": false
-}
-```
-
-#### token example request:
-
-`/v2/bing/search?token=dG9rZW49ODY5ODU...`
-
-
-
-### 1.2 Get job details
-
-Get job details by its ID, use the `/v2/bing/search` endpoint to search for jobs and get valid IDs.
-
-**URL:** `/v2/bing/get`
-
-#### Request parameters
-
-| key | type | allowedValues | description | isRequired | example |
-| --- | ---| --- | --- | --- | --- |
-| id | string | - | **Required**<br>ID of the job, to get allowed values, use the `/v2/bing/search` endpoint. | true |  |
-
-
-#### Request example
-
-```
-/v2/bing/get?id=MTEyNDYwODI1Mi5SZXRybw==
-```
-
-#### Example response
-
-```json
-{
-  "data": {
-    "applyUrl": "https://ch.linkedin.com/jobs/view/senior-mobile-software-engineer-–-fokus-flutter-und-android-at-ti-m-4268105808?trk=bingjobs",
-    "companyName": "ti&m",
-    "description": "Job description Werde Teil unserer Organisation...",
-    "descriptionHtml": "<div class=\"jbpnl_descrt_label\"><h3>Job description</h3></div><div aria-label=\"Job description\" class=\"jbpnl_description jb_selectable\" role=\"region\" tabindex=\"0\"><em>Werde Teil unserer Organisation...",
-    "employmentType": "Part-time",
-    "id": "LTE0OTY4MTM0NDIuUmV0cm8=",
-    "location": "Zürich, ZH",
-    "postedTimeAgo": "15 July",
-    "title": "Senior Mobile Software Engineer – Fokus Flutter Und Android"
-  },
-  "_links": { "self": "/v2/bing/get?id=LTE0OTY4MTM0NDIuUmV0cm8=" },
-  "errors": [],
-  "warnings": [],
-  "hasError": false,
-  "hasWarning": false
-}
-
-```
-
-
-## 2 Job search Indeed
-
-### 2.1 Search and list jobs
-
-Get a list of jobs from Indeed.
+Get a list with details of jobs from Indeed.
 
 **URL:** `/v2/indeed/search`
 
@@ -335,7 +174,7 @@ parameters are present.
 
 
 
-### 2.2 Get job details
+### 1.2 Get Indeed job details
 
 Get job details by its ID, use the `/v2/indeed/search` endpoint to search for jobs and get valid IDs.
 
@@ -390,93 +229,138 @@ Get job details by its ID, use the `/v2/indeed/search` endpoint to search for jo
 ```
 
 
-## 3 Job search LinkedIn
+## 2 Job search Naukri
 
-### 3.1 Search and list jobs
+### 2.1 Search Naukri jobs
 
-Get a list of jobs, use the `/v2/linkedin/get` for full details on a specific job.
+Get a list of jobs, use the `/v2/naukri/get` for more information on a specific job.
 
-**URL:** `/v2/linkedin/search`
+**URL:** `/v2/naukri/search`
 
 #### Request parameters
 
 | key | type | allowedValues | description | isRequired | example |
 | --- | ---| --- | --- | --- | --- |
-| query | string | - | **Optional**<br>Keywords, job-title, company-name, position or any other relevant search-query. | false | java |
-| organizationIds | string | - | **Optional**<br>ID of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.<br>**Allowed format**<br>^\d+(;\d+)*;?$ | false | 1441 |
-| location | string | - | **Optional**<br>Location of the job offer, like country or city. Will be `Worldwide` if empty. | false | Worldwide |
-| datePosted | string | month, week or day | **Optional**<br>The maximum age of when a result was added to LinkedIn, will return everything by default.<br>**Allowed values**<br>month, week or day | false | month |
-| employmentTypes | string | contractor, fulltime, parttime, intern or temporary | **Optional**<br>Filter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.<br>**Allowed values**<br>contractor, fulltime, parttime, intern or temporary separated by a semicolon (;) | false | contractor;fulltime;parttime;intern;temporary |
-| experienceLevels | string | intern, entry, associate, midSenior or director | **Optional**<br>Filter by experience-levels, like intern, director, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.<br>**Allowed values**<br>intern, entry, associate, midSenior or director separated by a semicolon (;) | false | intern;entry;associate;midSenior;director |
-| workplaceTypes | string | remote, hybrid or onSite | **Optional**<br>Filter by workplace-types, like remote, hybrid, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.<br>**Allowed values**<br>remote, hybrid or onSite separated by a semicolon (;) | false | remote;hybrid;onSite |
+| query | string | - | **Optional**<br>Keywords, job-title, company-name, position or any other relevant search-query. | false | Java |
+| location | string | - | **Optional**<br>Location of the job offer, like country or city in any combination. | false | United states |
+| datePosted | string | month, week or day | **Optional**<br>The maximum age of when a result was added to Naukri, will return everything by default.<br>**Allowed values**<br>month, week or day | false | week |
+| remoteOptions | string | remote, hybrid or onSite | **Optional**<br>Filter by remote options, like remote, hybrid, or onSite. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.<br>**Allowed values**<br>remote, hybrid or onSite separated by a semicolon (;) | false | remote;hybrid;onSite |
 | token | string | - | **Optional**<br>Pagination token from previous response as the `meta.nextToken` to get the next batch of results. | false |  |
+| sortType | string | - | **Optional**<br>Sorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default. | false | relevance |
 
 
 #### Request example
 
 ```
-/v2/linkedin/search?query=web&location=Switzerland&datePosted=month&jobTypes=contractor;fulltime;parttime;intern;temporary&experienceLevels=intern;entry;associate;midSenior;director&workplaceTypes=remote;hybrid;onSite
+/v2/naukri/search?location=Bengaluru&query=java&datePosted=day
 ```
 
 #### Example response
 
 ```json
 {
-  "data": [
-    {
-      "companyName": "Netflix",
-      "datePosted": "2025-12-18",
-      "id": "4344905017",
-      "linkedinCompanyName": "netflix",
-      "linkedinUrl": "https://www.linkedin.com/jobs/view/hr-coordinator-netflix-animation-studios-at-netflix-4344905017",
-      "location": "Burbank, CA",
-      "postedTimeAgo": "2 weeks ago",
-      "title": "HR Coordinator - Netflix Animation Studios"
+    "data": [
+        {
+            "companyApplyUrl": "https://apply.workable.com/fortanix/j/6EFD1E6148/",
+            "companyName": "Fortanix",
+            "createdTs": 1787648026000,
+            "description": "Requirements . 8+ years of professional software engineering experience...",
+            "experience": {
+                "experience": "8-13 Yrs",
+                "maximum": 13,
+                "minimum": 8
+            },
+            "id": "250826502780",
+            "image": "https://img.naukimg.com/logo_images/groups/v1/mobile/3535104.gif",
+            "location": "Bengaluru",
+            "naukriUrl": "https://www.naukri.com/job-listings-sr-software-engineer-backend-rust-fortanix-bengaluru-8-to-13-years-250826502780",
+            "postedTimeAgo": "30+ Days Ago",
+            "ratings": {
+                "aggregateRatings": "3.3",
+                "reviewsCount": 22,
+                "url": "https://www.ambitionbox.com/reviews/fortanix-reviews?utm_campaign=srp_ratings&utm_medium=app&utm_source=naukri"
+            },
+            "salary": {
+                "currency": "INR",
+                "maximum": 0.0,
+                "minimum": 0.0,
+                "salaryHidden": true
+            },
+            "tagsAndSkills": "Data modeling,Conference Management,Data Security,Microsoft Azure,Architecture,Cloud,Development,AWS",
+            "title": "Sr Software Engineer - Backend (Rust)"
+        },
+        {
+            "companyApplyUrl": "https://www.trantorinc.com/careers/roles/senior-software-engineer-rust",
+            "companyName": "Trantor",
+            "createdTs": 1795436862000,
+            "description": "Shift: 1 PM onwards \n . Strong commercial experience developing and maintaining production Rust services...",
+            "experience": {
+                "experience": "6-11 Yrs",
+                "maximum": 11,
+                "minimum": 6
+            },
+            "id": "231126502432",
+            "image": "https://img.naukimg.com/logo_images/groups/v1/mobile/2318378.gif",
+            "location": "Remote",
+            "naukriUrl": "https://www.naukri.com/job-listings-senior-software-engineer-rust-trantor-software-private-limited-remote-6-to-11-years-231126502432",
+            "postedTimeAgo": "18 Days Ago",
+            "ratings": {
+                "aggregateRatings": "3.6",
+                "reviewsCount": 271,
+                "url": "https://www.ambitionbox.com/reviews/trantor-reviews?utm_campaign=srp_ratings&utm_medium=app&utm_source=naukri"
+            },
+            "salary": {
+                "currency": "INR",
+                "maximum": 0.0,
+                "minimum": 0.0,
+                "salaryHidden": true
+            },
+            "tagsAndSkills": "Software,Automation,HTTP,Software testing,Programming,Program,Senior,Networking",
+            "title": "Senior Software Engineer (Rust)"
+        },
+        {
+            "companyApplyUrl": "https://apply.workable.com/fortanix/j/773D5F3151/",
+            "companyName": "Fortanix",
+            "createdTs": 1787736031000,
+            "description": "Has 3+ years of professional software engineering experience...",
+            "experience": {
+                "experience": "3-8 Yrs",
+                "maximum": 8,
+                "minimum": 3
+            },
+            "id": "260826502070",
+            "image": "https://img.naukimg.com/logo_images/groups/v1/mobile/3535104.gif",
+            "location": "Hybrid - Hybrid",
+            "naukriUrl": "https://www.naukri.com/job-listings-software-engineer-rust-ki-fortanix-hybrid-3-to-8-years-260826502070",
+            "postedTimeAgo": "30+ Days Ago",
+            "ratings": {
+                "aggregateRatings": "3.3",
+                "reviewsCount": 22,
+                "url": "https://www.ambitionbox.com/reviews/fortanix-reviews?utm_campaign=srp_ratings&utm_medium=app&utm_source=naukri"
+            },
+            "salary": {
+                "currency": "INR",
+                "maximum": 0.0,
+                "minimum": 0.0,
+                "salaryHidden": true
+            },
+            "tagsAndSkills": "Rust,Distribution,Quality,Tracing,Ai Solutions,Distribution system,Agile,Cyber Security",
+            "title": "Software Engineer - Rust (KI)"
+        }
+    ],
+    "meta": {
+        "position": 1,
+        "count": 10,
+        "nextToken": "dD0yO3E9UnVzdDtsPTtzdD07ZHA9O3JvPXJlbW90ZTtoeWJyaWQ7b25TaXRl"
     },
-    {
-      "companyName": "Prospect Equities®",
-      "datePosted": "2025-12-10",
-      "id": "4342895176",
-      "linkedinCompanyName": "prospect-equities-",
-      "linkedinUrl": "https://www.linkedin.com/jobs/view/front-end-developer-intern-at-prospect-equities%C2%AE-4342895176",
-      "location": "Chicago, IL",
-      "postedTimeAgo": "3 weeks ago",
-      "title": "Front-End Developer Intern"
+    "_links": {
+        "self": "/v2/naukri/search?query=Rust&remoteOptions=remote;hybrid;onSite",
+        "next": "/v2/naukri/search?token=dD0yO3E9UnVzdDtsPTtzdD07ZHA9O3JvPXJlbW90ZTtoeWJyaWQ7b25TaXRl"
     },
-    {
-      "companyName": "LinkedIn",
-      "datePosted": "2025-12-17",
-      "id": "4344456572",
-      "linkedinCompanyName": "linkedin",
-      "linkedinUrl": "https://www.linkedin.com/jobs/view/software-engineer-frontend-at-linkedin-4344456572",
-      "location": "Mountain View, CA",
-      "postedTimeAgo": "2 weeks ago",
-      "title": "Software Engineer - Frontend"
-    },
-    {
-      "companyName": "Notion",
-      "datePosted": "2025-12-19",
-      "id": "4334367155",
-      "linkedinCompanyName": "notionhq",
-      "linkedinUrl": "https://www.linkedin.com/jobs/view/software-engineer-fullstack-early-career-at-notion-4334367155",
-      "location": "New York, NY",
-      "postedTimeAgo": "2 weeks ago",
-      "title": "Software Engineer, Fullstack, Early Career"
-    }
-  ],
-  "meta": {
-    "position": 0,
-    "count": 10,
-    "nextToken": "dD0xMDtxPXJlYW..."
-  },
-  "_links": {
-    "self": "/v2/linkedin/search?query=react",
-    "next": "/v2/linkedin/search?token=dD0xMDtxPXJlYW..."
-  },
-  "errors": [],
-  "warnings": [],
-  "hasError": false,
-  "hasWarning": false
+    "errors": [],
+    "warnings": [],
+    "hasError": false,
+    "hasWarning": false
 }
 
 ```
@@ -498,7 +382,7 @@ parameters are present.
     "nextToken": "dG9rZW49ODY5ODU..."
   },
   "_links": {
-    "next": "/v2/linkedin/search?token=dG9rZW49ODY5ODU..."
+    "next": "/v2/naukri/search?token=dG9rZW49ODY5ODU..."
   },
   "errors": [],
   "warnings": [],
@@ -509,15 +393,15 @@ parameters are present.
 
 #### token example request:
 
-`/v2/linkedin/search?token=dG9rZW49ODY5ODU...`
+`/v2/naukri/search?token=dG9rZW49ODY5ODU...`
 
 
 
-### 3.2 Get job details
+### 2.2 Get Naukri job details
 
-Get job details by its ID, use the `/v2/linkedin/search` endpoint to search for jobs.
+Get job details by its ID, use the `/v2/naukri/search` endpoint to search for jobs.
 
-**URL:** `/v2/linkedin/get`
+**URL:** `/v2/naukri/get`
 
 #### Request parameters
 
@@ -529,88 +413,65 @@ Get job details by its ID, use the `/v2/linkedin/search` endpoint to search for 
 #### Request example
 
 ```
-/v2/linkedin/get?id=4175032607
+/v2/naukri/get?id=160926044463
 ```
 
 #### Example response
 
 ```json
 {
-  "data": {
-    "acceptingApplications": true,
-    "applicants": 200,
-    "companyName": "Netflix",
-    "description": "Netflix Animation Studios is on a mission...",
-    "employmentType": "Full-time",
-    "id": "4344905017",
-    "industries": "Entertainment Providers",
-    "jobFunction": "Other",
-    "linkedinCompanyName": "netflix",
-    "linkedinUrl": "https://www.linkedin.com/jobs/view/hr-coordinator-netflix-animation-studios-at-netflix-4344905017",
-    "location": "Burbank, CA",
-    "postedTimeAgo": "2 weeks ago",
-    "seniorityLevel": "Not Applicable",
-    "title": "HR Coordinator - Netflix Animation Studios"
-  },
-  "_links": { "self": "/v2/linkedin/get?id=4344905017" },
-  "errors": [],
-  "warnings": [],
-  "hasError": false,
-  "hasWarning": false
+    "data": {
+        "companyApplyUrl": "https://www.naukri.com/cloudgateway-apply/apply-services/v0/apply/saveCompanyApply?id=&file=041226504443&logstr=jdrestapi",
+        "companyName": "Envision Technology Solutions",
+        "created": "2026-12-04 18:52:30",
+        "description": "",
+        "experience": {
+            "experience": "2-5 Yrs",
+            "maximum": 5,
+            "minimum": 2
+        },
+        "fullDescription": "Job description \n  \nJob Title Senior DevOps Engineer \n  \nLocation ENGINE Bangalore \nExperience Level 810 years \nEmployment Type FullTime \n  \nJob Summary...",
+        "id": "041226504443",
+        "image": "https://img.naukimg.com/logo_images/groups/v1/mobile/11460746.gif",
+        "industry": "IT Services & Consulting",
+        "locations": [
+            "Mumbai",
+            "Nagpur",
+            "Thane",
+            "Nashik",
+            "Pune",
+            "Chhatrapati Sambhajinagar"
+        ],
+        "naukriUrl": "https://www.naukri.com/job-listings-ltim-specialist-industrial-iot-pune-envision...",
+        "newRatings": [],
+        "ratings": {
+            "aggregateRatings": "3.8",
+            "reviewsCount": 5,
+            "url": "https://www.ambitionbox.com/reviews/envision-technology-solutions-reviews?jobId=naukri_041226504443&utm_source=naukri&utm_campaign=jd_ratings"
+        },
+        "salary": {
+            "currency": "INR",
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "salaryHidden": true
+        },
+        "title": "LTIM_Specialist - Industrial IoT_Pune"
+    },
+    "_links": {
+        "self": "/v2/naukri/get?id=041226504443"
+    },
+    "errors": [],
+    "warnings": [],
+    "hasError": false,
+    "hasWarning": false
 }
 
 ```
 
 
-### 3.3 Search and list organization IDs
+## 3 Job search Xing
 
-Get a list of organization IDs, use the IDs in the organizationIds in `/v2/linkedin/search` to filter by companies or schools.
-
-**URL:** `/v2/linkedin/organizations`
-
-#### Request parameters
-
-| key | type | allowedValues | description | isRequired | example |
-| --- | ---| --- | --- | --- | --- |
-| query | string | - | **Required**<br>Organization name or query, can be companies or schools, etc. | true | google |
-
-
-#### Request example
-
-```
-/v2/linkedin/organizations?query=google
-```
-
-#### Example response
-
-```json
-{
-  "data": [
-    { "displayName": "Google", "id": 1441 },
-    { "displayName": "Google DeepMind", "id": 1594050 },
-    { "displayName": "Google Operations Center", "id": 14547137 },
-    { "displayName": "Google Fiber", "id": 2171947 },
-    { "displayName": "Google for Startups", "id": 18336369 },
-    { "displayName": "Google Developers Group", "id": 11162656 },
-    { "displayName": "Mandiant (part of Google Cloud)", "id": 28103 },
-    { "displayName": "Google Cloud Security", "id": 18451491 },
-    { "displayName": "Google Summer of Code", "id": 19184331 },
-    { "displayName": "Google Cloud Skills Boost", "id": 98808973 }
-  ],
-  "meta": { "count": 10 },
-  "_links": { "self": "/v2/linkedin/organizations?query=google" },
-  "errors": [],
-  "warnings": [],
-  "hasError": false,
-  "hasWarning": false
-}
-
-```
-
-
-## 4 Job search Xing
-
-### 4.1 Search and list jobs
+### 3.1 Search Xing jobs
 
 Get a list of jobs, use the `/v2/xing/get` for more information on a specific job.
 
@@ -731,7 +592,7 @@ parameters are present.
 
 
 
-### 4.2 Get job details
+### 3.2 Get Xing job details
 
 Get job details by its ID, use the `/v2/xing/search` endpoint to search for jobs and get valid IDs.
 
@@ -783,6 +644,305 @@ Get job details by its ID, use the `/v2/xing/search` endpoint to search for jobs
 ```
 
 
+## 4 Job search LinkedIn
+
+### 4.1 Search LinkedIn jobs
+
+Get a list of jobs, use the `/v2/linkedin/get` for full details on a specific job.
+
+**URL:** `/v2/linkedin/search`
+
+#### Request parameters
+
+| key | type | allowedValues | description | isRequired | example |
+| --- | ---| --- | --- | --- | --- |
+| query | string | - | **Optional**<br>Keywords, job-title, company-name, position or any other relevant search-query. | false | java |
+| geoId | string | - | **Optional**<br>ID of a specific location to get exact results within given location. Use `Search and list Geo IDs` endpoint for valid IDs. Will be empty by default, and override the location if set.<br>**Allowed format**<br>^\d+$ | false |  |
+| organizationIds | string | - | **Optional**<br>Semicolon-seperated IDs of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.<br>**Allowed format**<br>^\d+(;\d+)*;?$ | false | 1441 |
+| location | string | - | **Optional**<br>Location of the job offer, like country or city. Will be `Worldwide` if empty. | false | Worldwide |
+| datePosted | string | month, week or day | **Optional**<br>The maximum age of when a result was added to LinkedIn, will return everything by default.<br>**Allowed values**<br>month, week or day | false | month |
+| employmentTypes | string | contractor, fulltime, parttime, intern or temporary | **Optional**<br>Filter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.<br>**Allowed values**<br>contractor, fulltime, parttime, intern or temporary separated by a semicolon (;) | false | contractor;fulltime;parttime;intern;temporary |
+| experienceLevels | string | intern, entry, associate, midSenior or director | **Optional**<br>Filter by experience-levels, like intern, director, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.<br>**Allowed values**<br>intern, entry, associate, midSenior or director separated by a semicolon (;) | false | intern;entry;associate;midSenior;director |
+| workplaceTypes | string | remote, hybrid or onSite | **Optional**<br>Filter by workplace-types, like remote, hybrid, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.<br>**Allowed values**<br>remote, hybrid or onSite separated by a semicolon (;) | false | remote;hybrid;onSite |
+| token | string | - | **Optional**<br>Pagination token from previous response as the `meta.nextToken` to get the next batch of results. | false |  |
+
+
+#### Request example
+
+```
+/v2/linkedin/search?query=web&location=Switzerland&datePosted=month&jobTypes=contractor;fulltime;parttime;intern;temporary&experienceLevels=intern;entry;associate;midSenior;director&workplaceTypes=remote;hybrid;onSite
+```
+
+#### Example response
+
+```json
+{
+  "data": [
+    {
+      "companyName": "Netflix",
+      "datePosted": "2025-12-18",
+      "id": "4344905017",
+      "linkedinCompanyName": "netflix",
+      "linkedinUrl": "https://www.linkedin.com/jobs/view/hr-coordinator-netflix-animation-studios-at-netflix-4344905017",
+      "location": "Burbank, CA",
+      "postedTimeAgo": "2 weeks ago",
+      "title": "HR Coordinator - Netflix Animation Studios"
+    },
+    {
+      "companyName": "Prospect Equities®",
+      "datePosted": "2025-12-10",
+      "id": "4342895176",
+      "linkedinCompanyName": "prospect-equities-",
+      "linkedinUrl": "https://www.linkedin.com/jobs/view/front-end-developer-intern-at-prospect-equities%C2%AE-4342895176",
+      "location": "Chicago, IL",
+      "postedTimeAgo": "3 weeks ago",
+      "title": "Front-End Developer Intern"
+    },
+    {
+      "companyName": "LinkedIn",
+      "datePosted": "2025-12-17",
+      "id": "4344456572",
+      "linkedinCompanyName": "linkedin",
+      "linkedinUrl": "https://www.linkedin.com/jobs/view/software-engineer-frontend-at-linkedin-4344456572",
+      "location": "Mountain View, CA",
+      "postedTimeAgo": "2 weeks ago",
+      "title": "Software Engineer - Frontend"
+    },
+    {
+      "companyName": "Notion",
+      "datePosted": "2025-12-19",
+      "id": "4334367155",
+      "linkedinCompanyName": "notionhq",
+      "linkedinUrl": "https://www.linkedin.com/jobs/view/software-engineer-fullstack-early-career-at-notion-4334367155",
+      "location": "New York, NY",
+      "postedTimeAgo": "2 weeks ago",
+      "title": "Software Engineer, Fullstack, Early Career"
+    }
+  ],
+  "meta": {
+    "position": 0,
+    "count": 10,
+    "nextToken": "dD0xMDtxPXJlYW..."
+  },
+  "_links": {
+    "self": "/v2/linkedin/search?query=react",
+    "next": "/v2/linkedin/search?token=dD0xMDtxPXJlYW..."
+  },
+  "errors": [],
+  "warnings": [],
+  "hasError": false,
+  "hasWarning": false
+}
+
+```
+
+### Pagination
+
+To get the next batch of results the `meta.nextToken` from the response can be used.
+For how the request should look, the `_links.next` gives an example.
+
+Generally the other URL-parameters can be left out if the `token` is set, but it will work even when the other
+parameters are present.
+
+#### nextToken example from response:
+
+```json
+{
+  "data": [],
+  "meta": {
+    "nextToken": "dG9rZW49ODY5ODU..."
+  },
+  "_links": {
+    "next": "/v2/linkedin/search?token=dG9rZW49ODY5ODU..."
+  },
+  "errors": [],
+  "warnings": [],
+  "hasError": false,
+  "hasWarning": false
+}
+```
+
+#### token example request:
+
+`/v2/linkedin/search?token=dG9rZW49ODY5ODU...`
+
+
+
+### 4.2 Get LinkedIn job details
+
+Get job details by its ID, use the `/v2/linkedin/search` endpoint to search for jobs.
+
+**URL:** `/v2/linkedin/get`
+
+#### Request parameters
+
+| key | type | allowedValues | description | isRequired | example |
+| --- | ---| --- | --- | --- | --- |
+| id | string | - | **Required**<br>ID of the job, to get allowed values, use the `search` endpoint.<br>**Allowed format**<br>^\d+$ | true |  |
+
+
+#### Request example
+
+```
+/v2/linkedin/get?id=4175032607
+```
+
+#### Example response
+
+```json
+{
+  "data": {
+    "acceptingApplications": true,
+    "applicants": 200,
+    "companyName": "Netflix",
+    "description": "Netflix Animation Studios is on a mission...",
+    "employmentType": "Full-time",
+    "id": "4344905017",
+    "industries": "Entertainment Providers",
+    "jobFunction": "Other",
+    "linkedinCompanyName": "netflix",
+    "linkedinUrl": "https://www.linkedin.com/jobs/view/hr-coordinator-netflix-animation-studios-at-netflix-4344905017",
+    "location": "Burbank, CA",
+    "postedTimeAgo": "2 weeks ago",
+    "seniorityLevel": "Not Applicable",
+    "title": "HR Coordinator - Netflix Animation Studios"
+  },
+  "_links": { "self": "/v2/linkedin/get?id=4344905017" },
+  "errors": [],
+  "warnings": [],
+  "hasError": false,
+  "hasWarning": false
+}
+
+```
+
+
+### 4.3 Search and list organization IDs
+
+Get a list of organization IDs, use the IDs in the organizationIds in `/v2/linkedin/search` to filter by companies or schools.
+
+**URL:** `/v2/linkedin/organizations`
+
+#### Request parameters
+
+| key | type | allowedValues | description | isRequired | example |
+| --- | ---| --- | --- | --- | --- |
+| query | string | - | **Required**<br>Organization name or query, can be companies or schools, etc. | true | google |
+
+
+#### Request example
+
+```
+/v2/linkedin/organizations?query=google
+```
+
+#### Example response
+
+```json
+{
+  "data": [
+    { "displayName": "Google", "id": 1441 },
+    { "displayName": "Google DeepMind", "id": 1594050 },
+    { "displayName": "Google Operations Center", "id": 14547137 },
+    { "displayName": "Google Fiber", "id": 2171947 },
+    { "displayName": "Google for Startups", "id": 18336369 },
+    { "displayName": "Google Developers Group", "id": 11162656 },
+    { "displayName": "Mandiant (part of Google Cloud)", "id": 28103 },
+    { "displayName": "Google Cloud Security", "id": 18451491 },
+    { "displayName": "Google Summer of Code", "id": 19184331 },
+    { "displayName": "Google Cloud Skills Boost", "id": 98808973 }
+  ],
+  "meta": { "count": 10 },
+  "_links": { "self": "/v2/linkedin/organizations?query=google" },
+  "errors": [],
+  "warnings": [],
+  "hasError": false,
+  "hasWarning": false
+}
+
+```
+
+
+### 4.4 Search and list Geo IDs
+
+Get a list of Geo IDs, use the ID in the geoId in `/v2/linkedin/search` to get exact locations.
+
+**URL:** `/v2/linkedin/geo`
+
+#### Request parameters
+
+| key | type | allowedValues | description | isRequired | example |
+| --- | ---| --- | --- | --- | --- |
+| query | string | - | **Required**<br>Locations, such as city, village, region, district or area, etc. | true | basel |
+
+
+#### Request example
+
+```
+/v2/linkedin/geo?query=basel
+```
+
+#### Example response
+
+```json
+{
+    "data": [
+        {
+            "displayName": "Zürich Metropolitan Area",
+            "id": 90009888
+        },
+        {
+            "displayName": "Zurich, Switzerland",
+            "id": 102436504
+        },
+        {
+            "displayName": "Zurich, Zurich, Switzerland",
+            "id": 107814425
+        },
+        {
+            "displayName": "8030, Zurich, Zurich, Switzerland",
+            "id": 116492306
+        },
+        {
+            "displayName": "Winterthur, Zurich, Switzerland",
+            "id": 100371585
+        },
+        {
+            "displayName": "Bülach, Zurich, Switzerland",
+            "id": 105226086
+        },
+        {
+            "displayName": "Uster, Zurich, Switzerland",
+            "id": 104700579
+        },
+        {
+            "displayName": "8001, Zurich, Zurich, Switzerland",
+            "id": 105827409
+        },
+        {
+            "displayName": "8004, Zurich, Zurich, Switzerland",
+            "id": 104514624
+        },
+        {
+            "displayName": "8050, Zurich, Zurich, Switzerland",
+            "id": 103445908
+        }
+    ],
+    "meta": {
+        "count": 10
+    },
+    "_links": {
+        "self": "/v1/jobs/geo?query=z%C3%BCrich"
+    },
+    "errors": [],
+    "warnings": [],
+    "hasError": false,
+    "hasWarning": false
+}
+
+```
+
+
 ## 5 Salary range
 
 ### 5.1 Get job titles
@@ -802,7 +962,7 @@ Find job titles from your query to use in `/v2/salary/range`.
 #### Request example
 
 ```
-/v2/salary/range?query=programming&countryCode=de
+/v2/salary/titles?query=programming&countryCode=de
 ```
 
 #### Example response
@@ -921,9 +1081,174 @@ Get salary ranges for jobs, use `/v2/salary/titles` to get a list of valid job t
 ```
 
 
+## 6 Job search Bing
+
+### 6.1 Search Bing jobs
+
+Get a list of jobs, use the `/v2/bing/get` for more information on a specific job.
+
+**URL:** `/v2/bing/search`
+
+#### Request parameters
+
+| key | type | allowedValues | description | isRequired | example |
+| --- | ---| --- | --- | --- | --- |
+| query | string | - | **Optional**<br>Keywords, job-title, company-name, position or any other relevant search-query. | false | Java |
+| location | string | - | **Required if token is not set**<br>Location of the job offer, like country or city in any combination. | true | United states |
+| datePosted | string | week, day or empty | **Optional**<br>The maximum age of when a result was added to Bing, will return everything by default.<br>**Allowed values**<br>week, day or empty | false | week |
+| employmentTypes | string | contractor, fulltime, parttime or temporary | **Optional**<br>Filter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.<br>**Allowed values**<br>contractor, fulltime, parttime or temporary separated by a semicolon (;) | false | contractor;fulltime;parttime;temporary |
+| remoteOnly | boolean | true or false | **Optional**<br>Boolean to get only remote-jobs, will default to `false` if not set.<br>**Allowed values**<br>true or false | false | false |
+| token | string | - | **Optional**<br>Pagination token from previous response as the `meta.nextToken` to get the next batch of results. | false |  |
 
 
-## 6 Errors and warnings
+#### Request example
+
+```
+/v2/bing/search?location=zurich&query=java&datePosted=day
+```
+
+#### Example response
+
+```json
+{
+  "data": [
+    {
+      "company": "ETHjuniors",
+      "employmentType": "Full-time",
+      "id": "LTg3NDcyOTQ2Mi5SZXRybw==",
+      "image": "https://th.bing.com/th/id/OJA.-1678676695NS?w=24&h=24&o=6&pid=JobAns",
+      "jobProvider": "Jobrapido",
+      "location": "Zug, ZG",
+      "postedTimeAgo": "6 November",
+      "title": "Flutter Developer"
+    },
+    {
+      "company": "ETHjuniors",
+      "employmentType": "",
+      "id": "LTE0OTkxMjc1MDUuUmV0cm8=",
+      "image": "https://th.bing.com/th/id/OJA.-1678676695NS?w=24&h=24&o=6&pid=JobAns",
+      "jobProvider": "Bebee::Jobrapido",
+      "location": "Zug, ZG",
+      "postedTimeAgo": "6 November",
+      "title": "Flutter Developer"
+    },
+    {
+      "company": "Circleup",
+      "employmentType": "Full-time",
+      "id": "NzMzOTA3MzkyLlJldHJv",
+      "image": "",
+      "jobProvider": "Jobrapido",
+      "location": "Bern, BE",
+      "postedTimeAgo": "17 October",
+      "title": "Lead Full-Stack SW Engineer & Partner (Base Salary & Equity) - (Django & Flutter/React)"
+    },
+    {
+      "company": "Pixel Plus AG",
+      "employmentType": "",
+      "id": "NjY1NTMzMDQzLlJldHJv",
+      "image": "https://th.bing.com/th/id/OJA.1654796514NS?w=24&h=24&o=6&pid=JobAns",
+      "jobProvider": "Bebee",
+      "location": "ZH",
+      "postedTimeAgo": "1 day ago",
+      "title": "Flutter Developer For Finance App"
+    }
+  ],
+  "meta": {
+    "position": 0,
+    "count": 18,
+    "nextToken": "dD0yNDhDMkM1OTc.."
+  },
+  "_links": {
+    "self": "/v2/bing/search?location=switzerland&query=flutter",
+    "next": "/v2/bing/search?token=dD0yNDhDMkM1OTc.."
+  },
+  "errors": [],
+  "warnings": [],
+  "hasError": false,
+  "hasWarning": false
+}
+
+```
+
+### Pagination
+
+To get the next batch of results the `meta.nextToken` from the response can be used.
+For how the request should look, the `_links.next` gives an example.
+
+Generally the other URL-parameters can be left out if the `token` is set, but it will work even when the other
+parameters are present.
+
+#### nextToken example from response:
+
+```json
+{
+  "data": [],
+  "meta": {
+    "nextToken": "dG9rZW49ODY5ODU..."
+  },
+  "_links": {
+    "next": "/v2/bing/search?token=dG9rZW49ODY5ODU..."
+  },
+  "errors": [],
+  "warnings": [],
+  "hasError": false,
+  "hasWarning": false
+}
+```
+
+#### token example request:
+
+`/v2/bing/search?token=dG9rZW49ODY5ODU...`
+
+
+
+### 6.2 Get Bing job details
+
+Get job details by its ID, use the `/v2/bing/search` endpoint to search for jobs and get valid IDs.
+
+**URL:** `/v2/bing/get`
+
+#### Request parameters
+
+| key | type | allowedValues | description | isRequired | example |
+| --- | ---| --- | --- | --- | --- |
+| id | string | - | **Required**<br>ID of the job, to get allowed values, use the `/v2/bing/search` endpoint. | true |  |
+
+
+#### Request example
+
+```
+/v2/bing/get?id=MTEyNDYwODI1Mi5SZXRybw==
+```
+
+#### Example response
+
+```json
+{
+  "data": {
+    "applyUrl": "https://ch.linkedin.com/jobs/view/senior-mobile-software-engineer-–-fokus-flutter-und-android-at-ti-m-4268105808?trk=bingjobs",
+    "companyName": "ti&m",
+    "description": "Job description Werde Teil unserer Organisation...",
+    "descriptionHtml": "<div class=\"jbpnl_descrt_label\"><h3>Job description</h3></div><div aria-label=\"Job description\" class=\"jbpnl_description jb_selectable\" role=\"region\" tabindex=\"0\"><em>Werde Teil unserer Organisation...",
+    "employmentType": "Part-time",
+    "id": "LTE0OTY4MTM0NDIuUmV0cm8=",
+    "location": "Zürich, ZH",
+    "postedTimeAgo": "15 July",
+    "title": "Senior Mobile Software Engineer – Fokus Flutter Und Android"
+  },
+  "_links": { "self": "/v2/bing/get?id=LTE0OTY4MTM0NDIuUmV0cm8=" },
+  "errors": [],
+  "warnings": [],
+  "hasError": false,
+  "hasWarning": false
+}
+
+```
+
+
+
+
+## 7 Errors and warnings
 
 There are two types of possible issues, either you have an error, then nothing will be returned, except the error, or
 you have warnings then the result will be returned, but also some warnings will be set.
@@ -934,7 +1259,7 @@ The fields **hasError** and **hasWarning** in the response indicate whether the 
 - **hasWarning**: This field is `true` if the response contains any warnings. If set to `false`, the response has no
   warnings.
 
-### 6.1 Errors
+### 7.1 Errors
 
 #### Common error Codes
 
@@ -945,6 +1270,7 @@ The fields **hasError** and **hasWarning** in the response indicate whether the 
 | 400  | INVALID_PARAMETER        | 400: Parameter '...' contains an invalid value, valid values are ...      | An invalid value has been set for an URL-parameter.                  |
 | 400  | INVALID_PARAMETER_FORMAT | 400: The value of parameter '...' does not match the expected format: ... | The format of the URL-parameter is not valid, or has the wrong type. |
 | 504  | PROXY_TIMEOUT            | 504: Proxy timed out, please try again.                                   | The proxy service timed-out, this usually works again after a retry. |
+| 503  | SERVICE_UNAVAILABLE      | 503: The source is temporarily unavailable, please try again later.       | The data source returned a server error, try again later.            |
 | 500  | UNEXPECTED_EXCEPTION     | 500: An unexpected error occurred.                                        | Something happened that was not planned for.                         |
 
 #### Error response example
@@ -974,7 +1300,7 @@ The fields **hasError** and **hasWarning** in the response indicate whether the 
 }
 ```
 
-### 6.2 Warnings
+### 7.2 Warnings
 
 #### Common warning Codes
 

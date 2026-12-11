@@ -18,7 +18,7 @@ This API allows you to discover worldwide employment opportunities from Indeed, 
 
 ### 1.1 Search and list jobs
 
-Get a list of jobs from Indeed.
+Get a list with details of jobs from Indeed.
 
 **URL:** `/v1/jobs/search`
 
@@ -234,7 +234,7 @@ Find job titles from your query to use in `/v1/salary/range`.
 #### Request example
 
 ```
-/v1/salary/range?query=programming&countryCode=de
+/v1/salary/autocomplete?query=programming&countryCode=de
 ```
 
 #### Example response
@@ -377,6 +377,7 @@ The fields **hasError** and **hasWarning** in the response indicate whether the 
 | 400  | INVALID_PARAMETER        | 400: Parameter '...' contains an invalid value, valid values are ...      | An invalid value has been set for an URL-parameter.                  |
 | 400  | INVALID_PARAMETER_FORMAT | 400: The value of parameter '...' does not match the expected format: ... | The format of the URL-parameter is not valid, or has the wrong type. |
 | 504  | PROXY_TIMEOUT            | 504: Proxy timed out, please try again.                                   | The proxy service timed-out, this usually works again after a retry. |
+| 503  | SERVICE_UNAVAILABLE      | 503: The source is temporarily unavailable, please try again later.       | The data source returned a server error, try again later.            |
 | 500  | UNEXPECTED_EXCEPTION     | 500: An unexpected error occurred.                                        | Something happened that was not planned for.                         |
 
 #### Error response example

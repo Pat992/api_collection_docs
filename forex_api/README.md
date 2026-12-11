@@ -31,7 +31,7 @@ Understand how real forex traders are feeling about the market through current t
 #### Request example
 
 ```
-/v2/sentiment/trader?symbols=eurusd;USDJPY
+/v2/sentiment/trader
 ```
 
 #### Example response
@@ -223,7 +223,7 @@ Get all supported countries and volatilities for the `/v2/calendar/get` endpoint
 
 ### 2.2 Economic Calendar
 
-Get upcoming news and economic events.
+Get economic calendar events with dates, currencies, volatility, and actual, consensus, and previous values.
 
 **URL:** `/v2/calendar/get`
 
@@ -337,6 +337,7 @@ The fields **hasError** and **hasWarning** in the response indicate whether the 
 | 400  | INVALID_PARAMETER        | 400: Parameter '...' contains an invalid value, valid values are ...      | An invalid value has been set for an URL-parameter.                  |
 | 400  | INVALID_PARAMETER_FORMAT | 400: The value of parameter '...' does not match the expected format: ... | The format of the URL-parameter is not valid, or has the wrong type. |
 | 504  | PROXY_TIMEOUT            | 504: Proxy timed out, please try again.                                   | The proxy service timed-out, this usually works again after a retry. |
+| 503  | SERVICE_UNAVAILABLE      | 503: The source is temporarily unavailable, please try again later.       | The data source returned a server error, try again later.            |
 | 500  | UNEXPECTED_EXCEPTION     | 500: An unexpected error occurred.                                        | Something happened that was not planned for.                         |
 
 #### Error response example

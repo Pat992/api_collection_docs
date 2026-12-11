@@ -53,7 +53,12 @@
                   "value": "java"
                 },
                 {
-                  "description": "**Optional**\n\nID of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.\n\n**Allowed format**\n\n^\\d+(;\\d+)*;?$",
+                  "description": "**Optional**\n\nID of a specific location to get exact results within given location. Use `Search and list Geo IDs` endpoint for valid IDs. Will be empty by default, and override the location if set.\n\n**Allowed format**\n\n^\\d+$",
+                  "key": "geoId",
+                  "value": ""
+                },
+                {
+                  "description": "**Optional**\n\nSemicolon-seperated IDs of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.\n\n**Allowed format**\n\n^\\d+(;\\d+)*;?$",
                   "key": "organizationIds",
                   "value": "1441"
                 },
@@ -145,7 +150,12 @@
                       "value": "java"
                     },
                     {
-                      "description": "**Optional**\n\nID of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.\n\n**Allowed format**\n\n^\\d+(;\\d+)*;?$",
+                      "description": "**Optional**\n\nID of a specific location to get exact results within given location. Use `Search and list Geo IDs` endpoint for valid IDs. Will be empty by default, and override the location if set.\n\n**Allowed format**\n\n^\\d+$",
+                      "key": "geoId",
+                      "value": ""
+                    },
+                    {
+                      "description": "**Optional**\n\nSemicolon-seperated IDs of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.\n\n**Allowed format**\n\n^\\d+(;\\d+)*;?$",
                       "key": "organizationIds",
                       "value": "1441"
                     },
@@ -397,6 +407,114 @@
                     }
                   ],
                   "raw": "{{baseUrl}}/v1/jobs/organizations?query=google"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "description": "Get a list of Geo IDs, use the ID in the geoId in `/v1/jobs/search` to get exact locations.",
+          "name": "Search and list Geo IDs",
+          "request": {
+            "body": {},
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-rapidapi-host",
+                "value": "{{x-rapidapi-host}}"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{x-rapidapi-key}}"
+              },
+              {
+                "key": "postman-collection",
+                "value": "generated-rapidapi"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "jobs",
+                "geo"
+              ],
+              "query": [
+                {
+                  "description": "**Required**\n\nLocations, such as city, village, region, district or area, etc.",
+                  "key": "query",
+                  "value": "basel"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/jobs/geo?query=basel"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"_links\": {\n    \"self\": \"/v1/jobs/geo?query=z%C3%BCrich\"\n  },\n  \"data\": [\n    {\n      \"displayName\": \"Zürich Metropolitan Area\",\n      \"id\": 90009888\n    },\n    {\n      \"displayName\": \"Zurich, Switzerland\",\n      \"id\": 102436504\n    },\n    {\n      \"displayName\": \"Zurich, Zurich, Switzerland\",\n      \"id\": 107814425\n    },\n    {\n      \"displayName\": \"8030, Zurich, Zurich, Switzerland\",\n      \"id\": 116492306\n    },\n    {\n      \"displayName\": \"Winterthur, Zurich, Switzerland\",\n      \"id\": 100371585\n    },\n    {\n      \"displayName\": \"Bülach, Zurich, Switzerland\",\n      \"id\": 105226086\n    },\n    {\n      \"displayName\": \"Uster, Zurich, Switzerland\",\n      \"id\": 104700579\n    },\n    {\n      \"displayName\": \"8001, Zurich, Zurich, Switzerland\",\n      \"id\": 105827409\n    },\n    {\n      \"displayName\": \"8004, Zurich, Zurich, Switzerland\",\n      \"id\": 104514624\n    },\n    {\n      \"displayName\": \"8050, Zurich, Zurich, Switzerland\",\n      \"id\": 103445908\n    }\n  ],\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"meta\": {\n    \"count\": 10\n  },\n  \"warnings\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "name": "Successful response",
+              "originalRequest": {
+                "body": {},
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-rapidapi-host",
+                    "value": "{{x-rapidapi-host}}"
+                  },
+                  {
+                    "key": "x-rapidapi-key",
+                    "value": "{{x-rapidapi-key}}"
+                  },
+                  {
+                    "key": "postman-collection",
+                    "value": "generated-rapidapi"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "jobs",
+                    "geo"
+                  ],
+                  "query": [
+                    {
+                      "description": "**Required**\n\nLocations, such as city, village, region, district or area, etc.",
+                      "key": "query",
+                      "value": "basel"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/jobs/geo?query=basel"
                 }
               },
               "status": "OK"

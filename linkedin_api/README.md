@@ -7,6 +7,7 @@ Search LinkedIn for jobs, companies and more, easily extract structured data fro
 	- 1.1 Search and list jobs
 	- 1.2 Get job details
 	- 1.3 Search and list organization IDs
+	- 1.4 Search and list Geo IDs
 - 2 Company
 	- 2.1 Search and list companies
 	- 2.2 Get company details
@@ -29,7 +30,8 @@ Get a list of jobs, use the `/v1/jobs/get` for full details on a specific job.
 | key | type | allowedValues | description | isRequired | example |
 | --- | ---| --- | --- | --- | --- |
 | query | string | - | **Optional**<br>Keywords, job-title, company-name, position or any other relevant search-query. | false | java |
-| organizationIds | string | - | **Optional**<br>ID of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.<br>**Allowed format**<br>^\d+(;\d+)*;?$ | false | 1441 |
+| geoId | string | - | **Optional**<br>ID of a specific location to get exact results within given location. Use `Search and list Geo IDs` endpoint for valid IDs. Will be empty by default, and override the location if set.<br>**Allowed format**<br>^\d+$ | false |  |
+| organizationIds | string | - | **Optional**<br>Semicolon-seperated IDs of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.<br>**Allowed format**<br>^\d+(;\d+)*;?$ | false | 1441 |
 | location | string | - | **Optional**<br>Location of the job offer, like country or city. Will be `Worldwide` if empty. | false | Worldwide |
 | datePosted | string | month, week or day | **Optional**<br>The maximum age of when a result was added to LinkedIn, will return everything by default.<br>**Allowed values**<br>month, week or day | false | month |
 | employmentTypes | string | contractor, fulltime, parttime, intern or temporary | **Optional**<br>Filter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.<br>**Allowed values**<br>contractor, fulltime, parttime, intern or temporary separated by a semicolon (;) | false | contractor;fulltime;parttime;intern;temporary |
@@ -289,6 +291,86 @@ Get a list of organization IDs, use the IDs in the organizationIds in `/v1/jobs/
   "warnings": [],
   "hasError": false,
   "hasWarning": false
+}
+
+```
+
+
+### 1.4 Search and list Geo IDs
+
+Get a list of Geo IDs, use the ID in the geoId in `/v1/jobs/search` to get exact locations.
+
+**URL:** `/v1/jobs/geo`
+
+#### Request parameters
+
+| key | type | allowedValues | description | isRequired | example |
+| --- | ---| --- | --- | --- | --- |
+| query | string | - | **Required**<br>Locations, such as city, village, region, district or area, etc. | true | basel |
+
+
+#### Request example
+
+```
+/v1/jobs/geo?query=basel
+```
+
+#### Example response
+
+```json
+{
+    "data": [
+        {
+            "displayName": "Zürich Metropolitan Area",
+            "id": 90009888
+        },
+        {
+            "displayName": "Zurich, Switzerland",
+            "id": 102436504
+        },
+        {
+            "displayName": "Zurich, Zurich, Switzerland",
+            "id": 107814425
+        },
+        {
+            "displayName": "8030, Zurich, Zurich, Switzerland",
+            "id": 116492306
+        },
+        {
+            "displayName": "Winterthur, Zurich, Switzerland",
+            "id": 100371585
+        },
+        {
+            "displayName": "Bülach, Zurich, Switzerland",
+            "id": 105226086
+        },
+        {
+            "displayName": "Uster, Zurich, Switzerland",
+            "id": 104700579
+        },
+        {
+            "displayName": "8001, Zurich, Zurich, Switzerland",
+            "id": 105827409
+        },
+        {
+            "displayName": "8004, Zurich, Zurich, Switzerland",
+            "id": 104514624
+        },
+        {
+            "displayName": "8050, Zurich, Zurich, Switzerland",
+            "id": 103445908
+        }
+    ],
+    "meta": {
+        "count": 10
+    },
+    "_links": {
+        "self": "/v1/jobs/geo?query=z%C3%BCrich"
+    },
+    "errors": [],
+    "warnings": [],
+    "hasError": false,
+    "hasWarning": false
 }
 
 ```
@@ -635,6 +717,7 @@ The fields **hasError** and **hasWarning** in the response indicate whether the 
 | 400  | INVALID_PARAMETER        | 400: Parameter '...' contains an invalid value, valid values are ...      | An invalid value has been set for an URL-parameter.                  |
 | 400  | INVALID_PARAMETER_FORMAT | 400: The value of parameter '...' does not match the expected format: ... | The format of the URL-parameter is not valid, or has the wrong type. |
 | 504  | PROXY_TIMEOUT            | 504: Proxy timed out, please try again.                                   | The proxy service timed-out, this usually works again after a retry. |
+| 503  | SERVICE_UNAVAILABLE      | 503: The source is temporarily unavailable, please try again later.       | The data source returned a server error, try again later.            |
 | 500  | UNEXPECTED_EXCEPTION     | 500: An unexpected error occurred.                                        | Something happened that was not planned for.                         |
 
 #### Error response example

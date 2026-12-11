@@ -10,279 +10,8 @@
     {
       "item": [
         {
-          "description": "Get a list of jobs, use the `/v2/bing/get` for more information on a specific job.",
-          "name": "Search and list jobs",
-          "request": {
-            "body": {},
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "x-rapidapi-host",
-                "value": "{{x-rapidapi-host}}"
-              },
-              {
-                "key": "x-rapidapi-key",
-                "value": "{{x-rapidapi-key}}"
-              },
-              {
-                "key": "postman-collection",
-                "value": "generated-rapidapi"
-              }
-            ],
-            "method": "GET",
-            "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "v2",
-                "bing",
-                "search"
-              ],
-              "query": [
-                {
-                  "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
-                  "key": "query",
-                  "value": "Java"
-                },
-                {
-                  "description": "**Required if token is not set**\n\nLocation of the job offer, like country or city in any combination.",
-                  "key": "location",
-                  "value": "Switzerland"
-                },
-                {
-                  "description": "**Optional**\n\nThe maximum age of when a result was added to Bing, will return everything by default.\n\n**Allowed values**\n\nweek, day or empty",
-                  "key": "datePosted",
-                  "value": "week"
-                },
-                {
-                  "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.\n\n**Allowed values**\n\ncontractor, fulltime, parttime or temporary separated by a semicolon (;)",
-                  "key": "employmentTypes",
-                  "value": "contractor;fulltime;parttime;temporary"
-                },
-                {
-                  "description": "**Optional**\n\nBoolean to get only remote-jobs, will default to `false` if not set.\n\n**Allowed values**\n\ntrue or false",
-                  "key": "remoteOnly",
-                  "value": "false"
-                },
-                {
-                  "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
-                  "key": "token",
-                  "value": ""
-                }
-              ],
-              "raw": "{{baseUrl}}/v2/bing/search?location=zurich&query=java&datePosted=day"
-            }
-          },
-          "response": [
-            {
-              "_postman_previewlanguage": "json",
-              "body": "{\n  \"_links\": {\n    \"next\": \"/v2/bing/search?token=dD0yNDhDMkM1OTc..\",\n    \"self\": \"/v2/bing/search?location=switzerland&query=flutter\"\n  },\n  \"data\": [\n    {\n      \"company\": \"ETHjuniors\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"LTg3NDcyOTQ2Mi5SZXRybw==\",\n      \"image\": \"https://th.bing.com/th/id/OJA.-1678676695NS?w=24&h=24&o=6&pid=JobAns\",\n      \"jobProvider\": \"Jobrapido\",\n      \"location\": \"Zug, ZG\",\n      \"postedTimeAgo\": \"6 November\",\n      \"title\": \"Flutter Developer\"\n    },\n    {\n      \"company\": \"ETHjuniors\",\n      \"employmentType\": \"\",\n      \"id\": \"LTE0OTkxMjc1MDUuUmV0cm8=\",\n      \"image\": \"https://th.bing.com/th/id/OJA.-1678676695NS?w=24&h=24&o=6&pid=JobAns\",\n      \"jobProvider\": \"Bebee::Jobrapido\",\n      \"location\": \"Zug, ZG\",\n      \"postedTimeAgo\": \"6 November\",\n      \"title\": \"Flutter Developer\"\n    },\n    {\n      \"company\": \"Circleup\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"NzMzOTA3MzkyLlJldHJv\",\n      \"image\": \"\",\n      \"jobProvider\": \"Jobrapido\",\n      \"location\": \"Bern, BE\",\n      \"postedTimeAgo\": \"17 October\",\n      \"title\": \"Lead Full-Stack SW Engineer & Partner (Base Salary & Equity) - (Django & Flutter/React)\"\n    },\n    {\n      \"company\": \"Pixel Plus AG\",\n      \"employmentType\": \"\",\n      \"id\": \"NjY1NTMzMDQzLlJldHJv\",\n      \"image\": \"https://th.bing.com/th/id/OJA.1654796514NS?w=24&h=24&o=6&pid=JobAns\",\n      \"jobProvider\": \"Bebee\",\n      \"location\": \"ZH\",\n      \"postedTimeAgo\": \"1 day ago\",\n      \"title\": \"Flutter Developer For Finance App\"\n    }\n  ],\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"meta\": {\n    \"count\": 18,\n    \"nextToken\": \"dD0yNDhDMkM1OTc..\",\n    \"position\": 0\n  },\n  \"warnings\": []\n}",
-              "code": 200,
-              "cookie": [],
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "name": "Successful response",
-              "originalRequest": {
-                "body": {},
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "x-rapidapi-host",
-                    "value": "{{x-rapidapi-host}}"
-                  },
-                  {
-                    "key": "x-rapidapi-key",
-                    "value": "{{x-rapidapi-key}}"
-                  },
-                  {
-                    "key": "postman-collection",
-                    "value": "generated-rapidapi"
-                  }
-                ],
-                "method": "GET",
-                "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "v2",
-                    "bing",
-                    "search"
-                  ],
-                  "query": [
-                    {
-                      "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
-                      "key": "query",
-                      "value": "Java"
-                    },
-                    {
-                      "description": "**Required if token is not set**\n\nLocation of the job offer, like country or city in any combination.",
-                      "key": "location",
-                      "value": "Switzerland"
-                    },
-                    {
-                      "description": "**Optional**\n\nThe maximum age of when a result was added to Bing, will return everything by default.\n\n**Allowed values**\n\nweek, day or empty",
-                      "key": "datePosted",
-                      "value": "week"
-                    },
-                    {
-                      "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.\n\n**Allowed values**\n\ncontractor, fulltime, parttime or temporary separated by a semicolon (;)",
-                      "key": "employmentTypes",
-                      "value": "contractor;fulltime;parttime;temporary"
-                    },
-                    {
-                      "description": "**Optional**\n\nBoolean to get only remote-jobs, will default to `false` if not set.\n\n**Allowed values**\n\ntrue or false",
-                      "key": "remoteOnly",
-                      "value": "false"
-                    },
-                    {
-                      "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
-                      "key": "token",
-                      "value": ""
-                    }
-                  ],
-                  "raw": "{{baseUrl}}/v2/bing/search?location=zurich&query=java&datePosted=day"
-                }
-              },
-              "status": "OK"
-            }
-          ]
-        },
-        {
-          "description": "Get job details by its ID, use the `/v2/bing/search` endpoint to search for jobs and get valid IDs.",
-          "name": "Get job details",
-          "request": {
-            "body": {},
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "x-rapidapi-host",
-                "value": "{{x-rapidapi-host}}"
-              },
-              {
-                "key": "x-rapidapi-key",
-                "value": "{{x-rapidapi-key}}"
-              },
-              {
-                "key": "postman-collection",
-                "value": "generated-rapidapi"
-              }
-            ],
-            "method": "GET",
-            "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "v2",
-                "bing",
-                "get"
-              ],
-              "query": [
-                {
-                  "description": "**Required**\n\nID of the job, to get allowed values, use the `/v2/bing/search` endpoint.",
-                  "key": "id",
-                  "value": ""
-                }
-              ],
-              "raw": "{{baseUrl}}/v2/bing/get?id=MTEyNDYwODI1Mi5SZXRybw=="
-            }
-          },
-          "response": [
-            {
-              "_postman_previewlanguage": "json",
-              "body": "{\n  \"_links\": {\n    \"self\": \"/v2/bing/get?id=LTE0OTY4MTM0NDIuUmV0cm8=\"\n  },\n  \"data\": {\n    \"applyUrl\": \"https://ch.linkedin.com/jobs/view/senior-mobile-software-engineer-–-fokus-flutter-und-android-at-ti-m-4268105808?trk=bingjobs\",\n    \"companyName\": \"ti&m\",\n    \"description\": \"Job description Werde Teil unserer Organisation...\",\n    \"descriptionHtml\": \"<div class=\\\"jbpnl_descrt_label\\\"><h3>Job description</h3></div><div aria-label=\\\"Job description\\\" class=\\\"jbpnl_description jb_selectable\\\" role=\\\"region\\\" tabindex=\\\"0\\\"><em>Werde Teil unserer Organisation...\",\n    \"employmentType\": \"Part-time\",\n    \"id\": \"LTE0OTY4MTM0NDIuUmV0cm8=\",\n    \"location\": \"Zürich, ZH\",\n    \"postedTimeAgo\": \"15 July\",\n    \"title\": \"Senior Mobile Software Engineer – Fokus Flutter Und Android\"\n  },\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"warnings\": []\n}",
-              "code": 200,
-              "cookie": [],
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "name": "Successful response",
-              "originalRequest": {
-                "body": {},
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "x-rapidapi-host",
-                    "value": "{{x-rapidapi-host}}"
-                  },
-                  {
-                    "key": "x-rapidapi-key",
-                    "value": "{{x-rapidapi-key}}"
-                  },
-                  {
-                    "key": "postman-collection",
-                    "value": "generated-rapidapi"
-                  }
-                ],
-                "method": "GET",
-                "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "v2",
-                    "bing",
-                    "get"
-                  ],
-                  "query": [
-                    {
-                      "description": "**Required**\n\nID of the job, to get allowed values, use the `/v2/bing/search` endpoint.",
-                      "key": "id",
-                      "value": ""
-                    }
-                  ],
-                  "raw": "{{baseUrl}}/v2/bing/get?id=MTEyNDYwODI1Mi5SZXRybw=="
-                }
-              },
-              "status": "OK"
-            }
-          ]
-        }
-      ],
-      "name": "Job search Bing"
-    },
-    {
-      "item": [
-        {
-          "description": "Get a list of jobs from Indeed.",
-          "name": "Search and list jobs",
+          "description": "Get a list with details of jobs from Indeed.",
+          "name": "Search Indeed jobs",
           "request": {
             "body": {},
             "header": [
@@ -450,7 +179,7 @@
         },
         {
           "description": "Get job details by its ID, use the `/v2/indeed/search` endpoint to search for jobs and get valid IDs.",
-          "name": "Get job details",
+          "name": "Get Indeed job details",
           "request": {
             "body": {},
             "header": [
@@ -562,8 +291,570 @@
     {
       "item": [
         {
+          "description": "Get a list of jobs, use the `/v2/naukri/get` for more information on a specific job.",
+          "name": "Search Naukri jobs",
+          "request": {
+            "body": {},
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-rapidapi-host",
+                "value": "{{x-rapidapi-host}}"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{x-rapidapi-key}}"
+              },
+              {
+                "key": "postman-collection",
+                "value": "generated-rapidapi"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "naukri",
+                "search"
+              ],
+              "query": [
+                {
+                  "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+                  "key": "query",
+                  "value": "Java"
+                },
+                {
+                  "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination.",
+                  "key": "location",
+                  "value": "United states"
+                },
+                {
+                  "description": "**Optional**\n\nThe maximum age of when a result was added to Naukri, will return everything by default.\n\n**Allowed values**\n\nmonth, week or day",
+                  "key": "datePosted",
+                  "value": "week"
+                },
+                {
+                  "description": "**Optional**\n\nFilter by remote options, like remote, hybrid, or onSite. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.\n\n**Allowed values**\n\nremote, hybrid or onSite separated by a semicolon (;)",
+                  "key": "remoteOptions",
+                  "value": "remote;hybrid;onSite"
+                },
+                {
+                  "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+                  "key": "token",
+                  "value": ""
+                },
+                {
+                  "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.",
+                  "key": "sortType",
+                  "value": "relevance"
+                }
+              ],
+              "raw": "{{baseUrl}}/v2/naukri/search?location=Bengaluru&query=java&datePosted=day"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"_links\": {\n    \"next\": \"/v2/naukri/search?token=dD0yO3E9UnVzdDtsPTtzdD07ZHA9O3JvPXJlbW90ZTtoeWJyaWQ7b25TaXRl\",\n    \"self\": \"/v2/naukri/search?query=Rust&remoteOptions=remote;hybrid;onSite\"\n  },\n  \"data\": [\n    {\n      \"companyApplyUrl\": \"https://apply.workable.com/fortanix/j/6EFD1E6148/\",\n      \"companyName\": \"Fortanix\",\n      \"createdTs\": 1787648026000,\n      \"description\": \"Requirements . 8+ years of professional software engineering experience...\",\n      \"experience\": {\n        \"experience\": \"8-13 Yrs\",\n        \"maximum\": 13,\n        \"minimum\": 8\n      },\n      \"id\": \"250826502780\",\n      \"image\": \"https://img.naukimg.com/logo_images/groups/v1/mobile/3535104.gif\",\n      \"location\": \"Bengaluru\",\n      \"naukriUrl\": \"https://www.naukri.com/job-listings-sr-software-engineer-backend-rust-fortanix-bengaluru-8-to-13-years-250826502780\",\n      \"postedTimeAgo\": \"30+ Days Ago\",\n      \"ratings\": {\n        \"aggregateRatings\": \"3.3\",\n        \"reviewsCount\": 22,\n        \"url\": \"https://www.ambitionbox.com/reviews/fortanix-reviews?utm_campaign=srp_ratings&utm_medium=app&utm_source=naukri\"\n      },\n      \"salary\": {\n        \"currency\": \"INR\",\n        \"maximum\": 0.0,\n        \"minimum\": 0.0,\n        \"salaryHidden\": true\n      },\n      \"tagsAndSkills\": \"Data modeling,Conference Management,Data Security,Microsoft Azure,Architecture,Cloud,Development,AWS\",\n      \"title\": \"Sr Software Engineer - Backend (Rust)\"\n    },\n    {\n      \"companyApplyUrl\": \"https://www.trantorinc.com/careers/roles/senior-software-engineer-rust\",\n      \"companyName\": \"Trantor\",\n      \"createdTs\": 1795436862000,\n      \"description\": \"Shift: 1 PM onwards \\n . Strong commercial experience developing and maintaining production Rust services...\",\n      \"experience\": {\n        \"experience\": \"6-11 Yrs\",\n        \"maximum\": 11,\n        \"minimum\": 6\n      },\n      \"id\": \"231126502432\",\n      \"image\": \"https://img.naukimg.com/logo_images/groups/v1/mobile/2318378.gif\",\n      \"location\": \"Remote\",\n      \"naukriUrl\": \"https://www.naukri.com/job-listings-senior-software-engineer-rust-trantor-software-private-limited-remote-6-to-11-years-231126502432\",\n      \"postedTimeAgo\": \"18 Days Ago\",\n      \"ratings\": {\n        \"aggregateRatings\": \"3.6\",\n        \"reviewsCount\": 271,\n        \"url\": \"https://www.ambitionbox.com/reviews/trantor-reviews?utm_campaign=srp_ratings&utm_medium=app&utm_source=naukri\"\n      },\n      \"salary\": {\n        \"currency\": \"INR\",\n        \"maximum\": 0.0,\n        \"minimum\": 0.0,\n        \"salaryHidden\": true\n      },\n      \"tagsAndSkills\": \"Software,Automation,HTTP,Software testing,Programming,Program,Senior,Networking\",\n      \"title\": \"Senior Software Engineer (Rust)\"\n    },\n    {\n      \"companyApplyUrl\": \"https://apply.workable.com/fortanix/j/773D5F3151/\",\n      \"companyName\": \"Fortanix\",\n      \"createdTs\": 1787736031000,\n      \"description\": \"Has 3+ years of professional software engineering experience...\",\n      \"experience\": {\n        \"experience\": \"3-8 Yrs\",\n        \"maximum\": 8,\n        \"minimum\": 3\n      },\n      \"id\": \"260826502070\",\n      \"image\": \"https://img.naukimg.com/logo_images/groups/v1/mobile/3535104.gif\",\n      \"location\": \"Hybrid - Hybrid\",\n      \"naukriUrl\": \"https://www.naukri.com/job-listings-software-engineer-rust-ki-fortanix-hybrid-3-to-8-years-260826502070\",\n      \"postedTimeAgo\": \"30+ Days Ago\",\n      \"ratings\": {\n        \"aggregateRatings\": \"3.3\",\n        \"reviewsCount\": 22,\n        \"url\": \"https://www.ambitionbox.com/reviews/fortanix-reviews?utm_campaign=srp_ratings&utm_medium=app&utm_source=naukri\"\n      },\n      \"salary\": {\n        \"currency\": \"INR\",\n        \"maximum\": 0.0,\n        \"minimum\": 0.0,\n        \"salaryHidden\": true\n      },\n      \"tagsAndSkills\": \"Rust,Distribution,Quality,Tracing,Ai Solutions,Distribution system,Agile,Cyber Security\",\n      \"title\": \"Software Engineer - Rust (KI)\"\n    }\n  ],\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"meta\": {\n    \"count\": 10,\n    \"nextToken\": \"dD0yO3E9UnVzdDtsPTtzdD07ZHA9O3JvPXJlbW90ZTtoeWJyaWQ7b25TaXRl\",\n    \"position\": 1\n  },\n  \"warnings\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "name": "Successful response",
+              "originalRequest": {
+                "body": {},
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-rapidapi-host",
+                    "value": "{{x-rapidapi-host}}"
+                  },
+                  {
+                    "key": "x-rapidapi-key",
+                    "value": "{{x-rapidapi-key}}"
+                  },
+                  {
+                    "key": "postman-collection",
+                    "value": "generated-rapidapi"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "naukri",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+                      "key": "query",
+                      "value": "Java"
+                    },
+                    {
+                      "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination.",
+                      "key": "location",
+                      "value": "United states"
+                    },
+                    {
+                      "description": "**Optional**\n\nThe maximum age of when a result was added to Naukri, will return everything by default.\n\n**Allowed values**\n\nmonth, week or day",
+                      "key": "datePosted",
+                      "value": "week"
+                    },
+                    {
+                      "description": "**Optional**\n\nFilter by remote options, like remote, hybrid, or onSite. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.\n\n**Allowed values**\n\nremote, hybrid or onSite separated by a semicolon (;)",
+                      "key": "remoteOptions",
+                      "value": "remote;hybrid;onSite"
+                    },
+                    {
+                      "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+                      "key": "token",
+                      "value": ""
+                    },
+                    {
+                      "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.",
+                      "key": "sortType",
+                      "value": "relevance"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v2/naukri/search?location=Bengaluru&query=java&datePosted=day"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "description": "Get job details by its ID, use the `/v2/naukri/search` endpoint to search for jobs.",
+          "name": "Get Naukri job details",
+          "request": {
+            "body": {},
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-rapidapi-host",
+                "value": "{{x-rapidapi-host}}"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{x-rapidapi-key}}"
+              },
+              {
+                "key": "postman-collection",
+                "value": "generated-rapidapi"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "naukri",
+                "get"
+              ],
+              "query": [
+                {
+                  "description": "**Required**\n\nID of the job, to get allowed values, use the `search` endpoint.\n\n**Allowed format**\n\n^\\d+$",
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "raw": "{{baseUrl}}/v2/naukri/get?id=160926044463"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"_links\": {\n    \"self\": \"/v2/naukri/get?id=041226504443\"\n  },\n  \"data\": {\n    \"companyApplyUrl\": \"https://www.naukri.com/cloudgateway-apply/apply-services/v0/apply/saveCompanyApply?id=&file=041226504443&logstr=jdrestapi\",\n    \"companyName\": \"Envision Technology Solutions\",\n    \"created\": \"2026-12-04 18:52:30\",\n    \"description\": \"\",\n    \"experience\": {\n      \"experience\": \"2-5 Yrs\",\n      \"maximum\": 5,\n      \"minimum\": 2\n    },\n    \"fullDescription\": \"Job description \\n  \\nJob Title Senior DevOps Engineer \\n  \\nLocation ENGINE Bangalore \\nExperience Level 810 years \\nEmployment Type FullTime \\n  \\nJob Summary...\",\n    \"id\": \"041226504443\",\n    \"image\": \"https://img.naukimg.com/logo_images/groups/v1/mobile/11460746.gif\",\n    \"industry\": \"IT Services & Consulting\",\n    \"locations\": [\n      \"Mumbai\",\n      \"Nagpur\",\n      \"Thane\",\n      \"Nashik\",\n      \"Pune\",\n      \"Chhatrapati Sambhajinagar\"\n    ],\n    \"naukriUrl\": \"https://www.naukri.com/job-listings-ltim-specialist-industrial-iot-pune-envision...\",\n    \"newRatings\": [],\n    \"ratings\": {\n      \"aggregateRatings\": \"3.8\",\n      \"reviewsCount\": 5,\n      \"url\": \"https://www.ambitionbox.com/reviews/envision-technology-solutions-reviews?jobId=naukri_041226504443&utm_source=naukri&utm_campaign=jd_ratings\"\n    },\n    \"salary\": {\n      \"currency\": \"INR\",\n      \"maximum\": 0.0,\n      \"minimum\": 0.0,\n      \"salaryHidden\": true\n    },\n    \"title\": \"LTIM_Specialist - Industrial IoT_Pune\"\n  },\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"warnings\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "name": "Successful response",
+              "originalRequest": {
+                "body": {},
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-rapidapi-host",
+                    "value": "{{x-rapidapi-host}}"
+                  },
+                  {
+                    "key": "x-rapidapi-key",
+                    "value": "{{x-rapidapi-key}}"
+                  },
+                  {
+                    "key": "postman-collection",
+                    "value": "generated-rapidapi"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "naukri",
+                    "get"
+                  ],
+                  "query": [
+                    {
+                      "description": "**Required**\n\nID of the job, to get allowed values, use the `search` endpoint.\n\n**Allowed format**\n\n^\\d+$",
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v2/naukri/get?id=160926044463"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "Job search Naukri"
+    },
+    {
+      "item": [
+        {
+          "description": "Get a list of jobs, use the `/v2/xing/get` for more information on a specific job.",
+          "name": "Search Xing jobs",
+          "request": {
+            "body": {},
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-rapidapi-host",
+                "value": "{{x-rapidapi-host}}"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{x-rapidapi-key}}"
+              },
+              {
+                "key": "postman-collection",
+                "value": "generated-rapidapi"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "xing",
+                "search"
+              ],
+              "query": [
+                {
+                  "description": "**Required if token is not set**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+                  "key": "query",
+                  "value": "Java"
+                },
+                {
+                  "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination - locations should be written in german, as Xing is a german speaking job-market.",
+                  "key": "location",
+                  "value": "Schweiz"
+                },
+                {
+                  "description": "**Optional**\n\nThe maximum age of when a result was added to Xing, will return everything by default.\n\n**Allowed values**\n\nweek, day, month or empty",
+                  "key": "datePosted",
+                  "value": "week"
+                },
+                {
+                  "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\ncontractor, fulltime, intern, parttime, seasonal, temporary or voluntary separated by a semicolon (;)",
+                  "key": "employmentTypes",
+                  "value": "contractor;fulltime;intern;parttime;seasonal;temporary;voluntary"
+                },
+                {
+                  "description": "**Optional**\n\nFilter by career-levels, like intern, manager, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nstudent, entry, professional, manager, executive or seniorExecutive separated by a semicolon (;)",
+                  "key": "careerLevels",
+                  "value": "student;entry;professional;manager;executive;seniorExecutive"
+                },
+                {
+                  "description": "**Optional**\n\nWorkplace type, like remote, hybrid or on-site. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nremote, hybrid or onSite separated by a semicolon (;)",
+                  "key": "remoteOptions",
+                  "value": "remote;hybrid;onSite"
+                },
+                {
+                  "description": "**Optional**\n\nMinimum yearly salary for the posted jobs. Will return everything by default.\n\n**Allowed format**\n\n^[0-9]+$",
+                  "key": "minimumSalary",
+                  "value": "1000"
+                },
+                {
+                  "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+                  "key": "token",
+                  "value": ""
+                }
+              ],
+              "raw": "{{baseUrl}}/v2/xing/search?location=zurich&query=java&datePosted=day"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"_links\": {\n    \"next\": \"/v2/xing/search?token=dD0xO3E9a290bGluO2w9O2RwPWRheTtldD07Y2w9O3JvPTttcz0w\",\n    \"self\": \"/v2/xing/search?query=kotlin&datePosted=day\"\n  },\n  \"data\": [\n    {\n      \"company\": \"Amadeus Fire AG\",\n      \"dateUpdated\": \"2026-01-03T12:05:52Z\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"a2Fpc2Vyc2xhdXRlcm4...\",\n      \"image\": \"https://www.xing.com/imagecache/public/...\",\n      \"location\": \"Kaiserslautern\",\n      \"salary\": {\n        \"currency\": \"EUR\",\n        \"maximum\": 70000,\n        \"minimum\": 60000\n      },\n      \"title\": \"Java/Kotlin Full-Stack Entwickler (m/w/d)\"\n    },\n    {\n      \"company\": \"Finanz Informatik GmbH & Co. KG\",\n      \"dateUpdated\": \"2026-01-03T09:19:07Z\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"bXVlbnN0ZXItc29mdHdhcmV...\",\n      \"image\": \"https://www.xing.com/imagecache/public/...\",\n      \"location\": \"Münster\",\n      \"salary\": {\n        \"currency\": \"EUR\",\n        \"maximum\": 73500,\n        \"minimum\": 49500\n      },\n      \"title\": \"Softwareentwickler (m/w/d) im Umfeld Nachwuchskunden\"\n    },\n    {\n      \"company\": \"Finanz Informatik GmbH & Co. KG\",\n      \"dateUpdated\": \"2026-01-03T09:19:06Z\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"bXVlbnN0ZXItamF2YS1zb2...\",\n      \"image\": \"https://www.xing.com/imagecache/public/...\",\n      \"location\": \"Münster\",\n      \"salary\": {\n        \"currency\": \"EUR\",\n        \"maximum\": 77500,\n        \"minimum\": 49000\n      },\n      \"title\": \"Java Softwareentwickler (m/w/d)\"\n    },\n    {\n      \"company\": \"Coperitus GmbH\",\n      \"dateUpdated\": \"2026-01-03T09:25:04Z\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"Y29idXJnLXNvZnR3YXJlZW50d2lja2xlci1...\",\n      \"image\": \"https://www.xing.com/assets/companies/img/default-logo_96x96.png\",\n      \"location\": \"Coburg\",\n      \"salary\": {\n        \"currency\": \"EUR\",\n        \"maximum\": 65500,\n        \"minimum\": 49500\n      },\n      \"title\": \"Softwareentwickler Java / Full-Stack Softwareentwickler Java / Softwarearchitekt (m/w/d)\"\n    }\n  ],\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"meta\": {\n    \"count\": 4,\n    \"nextToken\": \"dD0xO3E9a290bGluO2w9O2RwPWRheTtldD07Y2w9O3JvPTttcz0w\",\n    \"position\": 0\n  },\n  \"warnings\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "name": "Successful response",
+              "originalRequest": {
+                "body": {},
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-rapidapi-host",
+                    "value": "{{x-rapidapi-host}}"
+                  },
+                  {
+                    "key": "x-rapidapi-key",
+                    "value": "{{x-rapidapi-key}}"
+                  },
+                  {
+                    "key": "postman-collection",
+                    "value": "generated-rapidapi"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "xing",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "description": "**Required if token is not set**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+                      "key": "query",
+                      "value": "Java"
+                    },
+                    {
+                      "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination - locations should be written in german, as Xing is a german speaking job-market.",
+                      "key": "location",
+                      "value": "Schweiz"
+                    },
+                    {
+                      "description": "**Optional**\n\nThe maximum age of when a result was added to Xing, will return everything by default.\n\n**Allowed values**\n\nweek, day, month or empty",
+                      "key": "datePosted",
+                      "value": "week"
+                    },
+                    {
+                      "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\ncontractor, fulltime, intern, parttime, seasonal, temporary or voluntary separated by a semicolon (;)",
+                      "key": "employmentTypes",
+                      "value": "contractor;fulltime;intern;parttime;seasonal;temporary;voluntary"
+                    },
+                    {
+                      "description": "**Optional**\n\nFilter by career-levels, like intern, manager, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nstudent, entry, professional, manager, executive or seniorExecutive separated by a semicolon (;)",
+                      "key": "careerLevels",
+                      "value": "student;entry;professional;manager;executive;seniorExecutive"
+                    },
+                    {
+                      "description": "**Optional**\n\nWorkplace type, like remote, hybrid or on-site. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nremote, hybrid or onSite separated by a semicolon (;)",
+                      "key": "remoteOptions",
+                      "value": "remote;hybrid;onSite"
+                    },
+                    {
+                      "description": "**Optional**\n\nMinimum yearly salary for the posted jobs. Will return everything by default.\n\n**Allowed format**\n\n^[0-9]+$",
+                      "key": "minimumSalary",
+                      "value": "1000"
+                    },
+                    {
+                      "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+                      "key": "token",
+                      "value": ""
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v2/xing/search?location=zurich&query=java&datePosted=day"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "description": "Get job details by its ID, use the `/v2/xing/search` endpoint to search for jobs and get valid IDs.",
+          "name": "Get Xing job details",
+          "request": {
+            "body": {},
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-rapidapi-host",
+                "value": "{{x-rapidapi-host}}"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{x-rapidapi-key}}"
+              },
+              {
+                "key": "postman-collection",
+                "value": "generated-rapidapi"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "xing",
+                "get"
+              ],
+              "query": [
+                {
+                  "description": "**Required**\n\nID of the job, to get allowed values, use the `/v2/xing/search` endpoint.",
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "raw": "{{baseUrl}}/v2/xing/get?id=MTEyNDYwODI1Mi5SZXRybw=="
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"_links\": {\n    \"self\": \"/v2/xing/get?id=Y29idXJnLXNvZnR3YXJ...\"\n  },\n  \"data\": {\n    \"applyUrl\": \"https://www.it-jobs.de/_sde-72645/...\",\n    \"benefits\": \"\",\n    \"company\": \"Coperitus GmbH\",\n    \"country\": \"Germany\",\n    \"countryCode\": \"DE\",\n    \"dateUpdated\": \"2026-01-03T09:25:04Z\",\n    \"description\": \"Coperitus - Unternehmen, Team und Karrieremöglichkeiten...\",\n    \"employmentType\": \"EmploymentType:FULL_TIME.ef2fe9\",\n    \"id\": \"Y29idXJnLXNvZnR3YXJ...\",\n    \"location\": \"Coburg\",\n    \"remoteOptions\": [\n      \"PARTLY_REMOTE\"\n    ],\n    \"responsibility\": \"\",\n    \"salary\": {\n      \"currency\": \"EUR\",\n      \"maximum\": 65500,\n      \"minimum\": 49500\n    },\n    \"skills\": \"\",\n    \"title\": \"Softwareentwickler Java / Full-Stack Softwareentwickler Java / Softwarearchitekt (m/w/d)\"\n  },\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"warnings\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "name": "Successful response",
+              "originalRequest": {
+                "body": {},
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-rapidapi-host",
+                    "value": "{{x-rapidapi-host}}"
+                  },
+                  {
+                    "key": "x-rapidapi-key",
+                    "value": "{{x-rapidapi-key}}"
+                  },
+                  {
+                    "key": "postman-collection",
+                    "value": "generated-rapidapi"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "xing",
+                    "get"
+                  ],
+                  "query": [
+                    {
+                      "description": "**Required**\n\nID of the job, to get allowed values, use the `/v2/xing/search` endpoint.",
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v2/xing/get?id=MTEyNDYwODI1Mi5SZXRybw=="
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "Job search Xing"
+    },
+    {
+      "item": [
+        {
           "description": "Get a list of jobs, use the `/v2/linkedin/get` for full details on a specific job.",
-          "name": "Search and list jobs",
+          "name": "Search LinkedIn jobs",
           "request": {
             "body": {},
             "header": [
@@ -605,7 +896,12 @@
                   "value": "java"
                 },
                 {
-                  "description": "**Optional**\n\nID of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.\n\n**Allowed format**\n\n^\\d+(;\\d+)*;?$",
+                  "description": "**Optional**\n\nID of a specific location to get exact results within given location. Use `Search and list Geo IDs` endpoint for valid IDs. Will be empty by default, and override the location if set.\n\n**Allowed format**\n\n^\\d+$",
+                  "key": "geoId",
+                  "value": ""
+                },
+                {
+                  "description": "**Optional**\n\nSemicolon-seperated IDs of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.\n\n**Allowed format**\n\n^\\d+(;\\d+)*;?$",
                   "key": "organizationIds",
                   "value": "1441"
                 },
@@ -697,7 +993,12 @@
                       "value": "java"
                     },
                     {
-                      "description": "**Optional**\n\nID of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.\n\n**Allowed format**\n\n^\\d+(;\\d+)*;?$",
+                      "description": "**Optional**\n\nID of a specific location to get exact results within given location. Use `Search and list Geo IDs` endpoint for valid IDs. Will be empty by default, and override the location if set.\n\n**Allowed format**\n\n^\\d+$",
+                      "key": "geoId",
+                      "value": ""
+                    },
+                    {
+                      "description": "**Optional**\n\nSemicolon-seperated IDs of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.\n\n**Allowed format**\n\n^\\d+(;\\d+)*;?$",
                       "key": "organizationIds",
                       "value": "1441"
                     },
@@ -741,7 +1042,7 @@
         },
         {
           "description": "Get job details by its ID, use the `/v2/linkedin/search` endpoint to search for jobs.",
-          "name": "Get job details",
+          "name": "Get LinkedIn job details",
           "request": {
             "body": {},
             "header": [
@@ -954,300 +1255,117 @@
               "status": "OK"
             }
           ]
+        },
+        {
+          "description": "Get a list of Geo IDs, use the ID in the geoId in `/v2/linkedin/search` to get exact locations.",
+          "name": "Search and list Geo IDs",
+          "request": {
+            "body": {},
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-rapidapi-host",
+                "value": "{{x-rapidapi-host}}"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{x-rapidapi-key}}"
+              },
+              {
+                "key": "postman-collection",
+                "value": "generated-rapidapi"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "linkedin",
+                "geo"
+              ],
+              "query": [
+                {
+                  "description": "**Required**\n\nLocations, such as city, village, region, district or area, etc.",
+                  "key": "query",
+                  "value": "basel"
+                }
+              ],
+              "raw": "{{baseUrl}}/v2/linkedin/geo?query=basel"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"_links\": {\n    \"self\": \"/v1/jobs/geo?query=z%C3%BCrich\"\n  },\n  \"data\": [\n    {\n      \"displayName\": \"Zürich Metropolitan Area\",\n      \"id\": 90009888\n    },\n    {\n      \"displayName\": \"Zurich, Switzerland\",\n      \"id\": 102436504\n    },\n    {\n      \"displayName\": \"Zurich, Zurich, Switzerland\",\n      \"id\": 107814425\n    },\n    {\n      \"displayName\": \"8030, Zurich, Zurich, Switzerland\",\n      \"id\": 116492306\n    },\n    {\n      \"displayName\": \"Winterthur, Zurich, Switzerland\",\n      \"id\": 100371585\n    },\n    {\n      \"displayName\": \"Bülach, Zurich, Switzerland\",\n      \"id\": 105226086\n    },\n    {\n      \"displayName\": \"Uster, Zurich, Switzerland\",\n      \"id\": 104700579\n    },\n    {\n      \"displayName\": \"8001, Zurich, Zurich, Switzerland\",\n      \"id\": 105827409\n    },\n    {\n      \"displayName\": \"8004, Zurich, Zurich, Switzerland\",\n      \"id\": 104514624\n    },\n    {\n      \"displayName\": \"8050, Zurich, Zurich, Switzerland\",\n      \"id\": 103445908\n    }\n  ],\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"meta\": {\n    \"count\": 10\n  },\n  \"warnings\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "name": "Successful response",
+              "originalRequest": {
+                "body": {},
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-rapidapi-host",
+                    "value": "{{x-rapidapi-host}}"
+                  },
+                  {
+                    "key": "x-rapidapi-key",
+                    "value": "{{x-rapidapi-key}}"
+                  },
+                  {
+                    "key": "postman-collection",
+                    "value": "generated-rapidapi"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "linkedin",
+                    "geo"
+                  ],
+                  "query": [
+                    {
+                      "description": "**Required**\n\nLocations, such as city, village, region, district or area, etc.",
+                      "key": "query",
+                      "value": "basel"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v2/linkedin/geo?query=basel"
+                }
+              },
+              "status": "OK"
+            }
+          ]
         }
       ],
       "name": "Job search LinkedIn"
-    },
-    {
-      "item": [
-        {
-          "description": "Get a list of jobs, use the `/v2/xing/get` for more information on a specific job.",
-          "name": "Search and list jobs",
-          "request": {
-            "body": {},
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "x-rapidapi-host",
-                "value": "{{x-rapidapi-host}}"
-              },
-              {
-                "key": "x-rapidapi-key",
-                "value": "{{x-rapidapi-key}}"
-              },
-              {
-                "key": "postman-collection",
-                "value": "generated-rapidapi"
-              }
-            ],
-            "method": "GET",
-            "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "v2",
-                "xing",
-                "search"
-              ],
-              "query": [
-                {
-                  "description": "**Required if token is not set**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
-                  "key": "query",
-                  "value": "Java"
-                },
-                {
-                  "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination - locations should be written in german, as Xing is a german speaking job-market.",
-                  "key": "location",
-                  "value": "Schweiz"
-                },
-                {
-                  "description": "**Optional**\n\nThe maximum age of when a result was added to Xing, will return everything by default.\n\n**Allowed values**\n\nweek, day, month or empty",
-                  "key": "datePosted",
-                  "value": "week"
-                },
-                {
-                  "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\ncontractor, fulltime, intern, parttime, seasonal, temporary or voluntary separated by a semicolon (;)",
-                  "key": "employmentTypes",
-                  "value": "contractor;fulltime;intern;parttime;seasonal;temporary;voluntary"
-                },
-                {
-                  "description": "**Optional**\n\nFilter by career-levels, like intern, manager, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nstudent, entry, professional, manager, executive or seniorExecutive separated by a semicolon (;)",
-                  "key": "careerLevels",
-                  "value": "student;entry;professional;manager;executive;seniorExecutive"
-                },
-                {
-                  "description": "**Optional**\n\nWorkplace type, like remote, hybrid or on-site. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nremote, hybrid or onSite separated by a semicolon (;)",
-                  "key": "remoteOptions",
-                  "value": "remote;hybrid;onSite"
-                },
-                {
-                  "description": "**Optional**\n\nMinimum yearly salary for the posted jobs. Will return everything by default.\n\n**Allowed format**\n\n^[0-9]+$",
-                  "key": "minimumSalary",
-                  "value": "1000"
-                },
-                {
-                  "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
-                  "key": "token",
-                  "value": ""
-                }
-              ],
-              "raw": "{{baseUrl}}/v2/xing/search?location=zurich&query=java&datePosted=day"
-            }
-          },
-          "response": [
-            {
-              "_postman_previewlanguage": "json",
-              "body": "{\n  \"_links\": {\n    \"next\": \"/v2/xing/search?token=dD0xO3E9a290bGluO2w9O2RwPWRheTtldD07Y2w9O3JvPTttcz0w\",\n    \"self\": \"/v2/xing/search?query=kotlin&datePosted=day\"\n  },\n  \"data\": [\n    {\n      \"company\": \"Amadeus Fire AG\",\n      \"dateUpdated\": \"2026-01-03T12:05:52Z\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"a2Fpc2Vyc2xhdXRlcm4...\",\n      \"image\": \"https://www.xing.com/imagecache/public/...\",\n      \"location\": \"Kaiserslautern\",\n      \"salary\": {\n        \"currency\": \"EUR\",\n        \"maximum\": 70000,\n        \"minimum\": 60000\n      },\n      \"title\": \"Java/Kotlin Full-Stack Entwickler (m/w/d)\"\n    },\n    {\n      \"company\": \"Finanz Informatik GmbH & Co. KG\",\n      \"dateUpdated\": \"2026-01-03T09:19:07Z\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"bXVlbnN0ZXItc29mdHdhcmV...\",\n      \"image\": \"https://www.xing.com/imagecache/public/...\",\n      \"location\": \"Münster\",\n      \"salary\": {\n        \"currency\": \"EUR\",\n        \"maximum\": 73500,\n        \"minimum\": 49500\n      },\n      \"title\": \"Softwareentwickler (m/w/d) im Umfeld Nachwuchskunden\"\n    },\n    {\n      \"company\": \"Finanz Informatik GmbH & Co. KG\",\n      \"dateUpdated\": \"2026-01-03T09:19:06Z\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"bXVlbnN0ZXItamF2YS1zb2...\",\n      \"image\": \"https://www.xing.com/imagecache/public/...\",\n      \"location\": \"Münster\",\n      \"salary\": {\n        \"currency\": \"EUR\",\n        \"maximum\": 77500,\n        \"minimum\": 49000\n      },\n      \"title\": \"Java Softwareentwickler (m/w/d)\"\n    },\n    {\n      \"company\": \"Coperitus GmbH\",\n      \"dateUpdated\": \"2026-01-03T09:25:04Z\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"Y29idXJnLXNvZnR3YXJlZW50d2lja2xlci1...\",\n      \"image\": \"https://www.xing.com/assets/companies/img/default-logo_96x96.png\",\n      \"location\": \"Coburg\",\n      \"salary\": {\n        \"currency\": \"EUR\",\n        \"maximum\": 65500,\n        \"minimum\": 49500\n      },\n      \"title\": \"Softwareentwickler Java / Full-Stack Softwareentwickler Java / Softwarearchitekt (m/w/d)\"\n    }\n  ],\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"meta\": {\n    \"count\": 4,\n    \"nextToken\": \"dD0xO3E9a290bGluO2w9O2RwPWRheTtldD07Y2w9O3JvPTttcz0w\",\n    \"position\": 0\n  },\n  \"warnings\": []\n}",
-              "code": 200,
-              "cookie": [],
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "name": "Successful response",
-              "originalRequest": {
-                "body": {},
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "x-rapidapi-host",
-                    "value": "{{x-rapidapi-host}}"
-                  },
-                  {
-                    "key": "x-rapidapi-key",
-                    "value": "{{x-rapidapi-key}}"
-                  },
-                  {
-                    "key": "postman-collection",
-                    "value": "generated-rapidapi"
-                  }
-                ],
-                "method": "GET",
-                "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "v2",
-                    "xing",
-                    "search"
-                  ],
-                  "query": [
-                    {
-                      "description": "**Required if token is not set**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
-                      "key": "query",
-                      "value": "Java"
-                    },
-                    {
-                      "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination - locations should be written in german, as Xing is a german speaking job-market.",
-                      "key": "location",
-                      "value": "Schweiz"
-                    },
-                    {
-                      "description": "**Optional**\n\nThe maximum age of when a result was added to Xing, will return everything by default.\n\n**Allowed values**\n\nweek, day, month or empty",
-                      "key": "datePosted",
-                      "value": "week"
-                    },
-                    {
-                      "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\ncontractor, fulltime, intern, parttime, seasonal, temporary or voluntary separated by a semicolon (;)",
-                      "key": "employmentTypes",
-                      "value": "contractor;fulltime;intern;parttime;seasonal;temporary;voluntary"
-                    },
-                    {
-                      "description": "**Optional**\n\nFilter by career-levels, like intern, manager, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nstudent, entry, professional, manager, executive or seniorExecutive separated by a semicolon (;)",
-                      "key": "careerLevels",
-                      "value": "student;entry;professional;manager;executive;seniorExecutive"
-                    },
-                    {
-                      "description": "**Optional**\n\nWorkplace type, like remote, hybrid or on-site. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nremote, hybrid or onSite separated by a semicolon (;)",
-                      "key": "remoteOptions",
-                      "value": "remote;hybrid;onSite"
-                    },
-                    {
-                      "description": "**Optional**\n\nMinimum yearly salary for the posted jobs. Will return everything by default.\n\n**Allowed format**\n\n^[0-9]+$",
-                      "key": "minimumSalary",
-                      "value": "1000"
-                    },
-                    {
-                      "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
-                      "key": "token",
-                      "value": ""
-                    }
-                  ],
-                  "raw": "{{baseUrl}}/v2/xing/search?location=zurich&query=java&datePosted=day"
-                }
-              },
-              "status": "OK"
-            }
-          ]
-        },
-        {
-          "description": "Get job details by its ID, use the `/v2/xing/search` endpoint to search for jobs and get valid IDs.",
-          "name": "Get job details",
-          "request": {
-            "body": {},
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "x-rapidapi-host",
-                "value": "{{x-rapidapi-host}}"
-              },
-              {
-                "key": "x-rapidapi-key",
-                "value": "{{x-rapidapi-key}}"
-              },
-              {
-                "key": "postman-collection",
-                "value": "generated-rapidapi"
-              }
-            ],
-            "method": "GET",
-            "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "v2",
-                "xing",
-                "get"
-              ],
-              "query": [
-                {
-                  "description": "**Required**\n\nID of the job, to get allowed values, use the `/v2/xing/search` endpoint.",
-                  "key": "id",
-                  "value": ""
-                }
-              ],
-              "raw": "{{baseUrl}}/v2/xing/get?id=MTEyNDYwODI1Mi5SZXRybw=="
-            }
-          },
-          "response": [
-            {
-              "_postman_previewlanguage": "json",
-              "body": "{\n  \"_links\": {\n    \"self\": \"/v2/xing/get?id=Y29idXJnLXNvZnR3YXJ...\"\n  },\n  \"data\": {\n    \"applyUrl\": \"https://www.it-jobs.de/_sde-72645/...\",\n    \"benefits\": \"\",\n    \"company\": \"Coperitus GmbH\",\n    \"country\": \"Germany\",\n    \"countryCode\": \"DE\",\n    \"dateUpdated\": \"2026-01-03T09:25:04Z\",\n    \"description\": \"Coperitus - Unternehmen, Team und Karrieremöglichkeiten...\",\n    \"employmentType\": \"EmploymentType:FULL_TIME.ef2fe9\",\n    \"id\": \"Y29idXJnLXNvZnR3YXJ...\",\n    \"location\": \"Coburg\",\n    \"remoteOptions\": [\n      \"PARTLY_REMOTE\"\n    ],\n    \"responsibility\": \"\",\n    \"salary\": {\n      \"currency\": \"EUR\",\n      \"maximum\": 65500,\n      \"minimum\": 49500\n    },\n    \"skills\": \"\",\n    \"title\": \"Softwareentwickler Java / Full-Stack Softwareentwickler Java / Softwarearchitekt (m/w/d)\"\n  },\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"warnings\": []\n}",
-              "code": 200,
-              "cookie": [],
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "name": "Successful response",
-              "originalRequest": {
-                "body": {},
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "x-rapidapi-host",
-                    "value": "{{x-rapidapi-host}}"
-                  },
-                  {
-                    "key": "x-rapidapi-key",
-                    "value": "{{x-rapidapi-key}}"
-                  },
-                  {
-                    "key": "postman-collection",
-                    "value": "generated-rapidapi"
-                  }
-                ],
-                "method": "GET",
-                "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "v2",
-                    "xing",
-                    "get"
-                  ],
-                  "query": [
-                    {
-                      "description": "**Required**\n\nID of the job, to get allowed values, use the `/v2/xing/search` endpoint.",
-                      "key": "id",
-                      "value": ""
-                    }
-                  ],
-                  "raw": "{{baseUrl}}/v2/xing/get?id=MTEyNDYwODI1Mi5SZXRybw=="
-                }
-              },
-              "status": "OK"
-            }
-          ]
-        }
-      ],
-      "name": "Job search Xing"
     },
     {
       "item": [
@@ -1300,7 +1418,7 @@
                   "value": "de"
                 }
               ],
-              "raw": "{{baseUrl}}/v2/salary/range?query=programming&countryCode=de"
+              "raw": "{{baseUrl}}/v2/salary/titles?query=programming&countryCode=de"
             }
           },
           "response": [
@@ -1362,7 +1480,7 @@
                       "value": "de"
                     }
                   ],
-                  "raw": "{{baseUrl}}/v2/salary/range?query=programming&countryCode=de"
+                  "raw": "{{baseUrl}}/v2/salary/titles?query=programming&countryCode=de"
                 }
               },
               "status": "OK"
@@ -1489,6 +1607,277 @@
         }
       ],
       "name": "Salary range"
+    },
+    {
+      "item": [
+        {
+          "description": "Get a list of jobs, use the `/v2/bing/get` for more information on a specific job.",
+          "name": "Search Bing jobs",
+          "request": {
+            "body": {},
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-rapidapi-host",
+                "value": "{{x-rapidapi-host}}"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{x-rapidapi-key}}"
+              },
+              {
+                "key": "postman-collection",
+                "value": "generated-rapidapi"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "bing",
+                "search"
+              ],
+              "query": [
+                {
+                  "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+                  "key": "query",
+                  "value": "Java"
+                },
+                {
+                  "description": "**Required if token is not set**\n\nLocation of the job offer, like country or city in any combination.",
+                  "key": "location",
+                  "value": "United states"
+                },
+                {
+                  "description": "**Optional**\n\nThe maximum age of when a result was added to Bing, will return everything by default.\n\n**Allowed values**\n\nweek, day or empty",
+                  "key": "datePosted",
+                  "value": "week"
+                },
+                {
+                  "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.\n\n**Allowed values**\n\ncontractor, fulltime, parttime or temporary separated by a semicolon (;)",
+                  "key": "employmentTypes",
+                  "value": "contractor;fulltime;parttime;temporary"
+                },
+                {
+                  "description": "**Optional**\n\nBoolean to get only remote-jobs, will default to `false` if not set.\n\n**Allowed values**\n\ntrue or false",
+                  "key": "remoteOnly",
+                  "value": "false"
+                },
+                {
+                  "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+                  "key": "token",
+                  "value": ""
+                }
+              ],
+              "raw": "{{baseUrl}}/v2/bing/search?location=zurich&query=java&datePosted=day"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"_links\": {\n    \"next\": \"/v2/bing/search?token=dD0yNDhDMkM1OTc..\",\n    \"self\": \"/v2/bing/search?location=switzerland&query=flutter\"\n  },\n  \"data\": [\n    {\n      \"company\": \"ETHjuniors\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"LTg3NDcyOTQ2Mi5SZXRybw==\",\n      \"image\": \"https://th.bing.com/th/id/OJA.-1678676695NS?w=24&h=24&o=6&pid=JobAns\",\n      \"jobProvider\": \"Jobrapido\",\n      \"location\": \"Zug, ZG\",\n      \"postedTimeAgo\": \"6 November\",\n      \"title\": \"Flutter Developer\"\n    },\n    {\n      \"company\": \"ETHjuniors\",\n      \"employmentType\": \"\",\n      \"id\": \"LTE0OTkxMjc1MDUuUmV0cm8=\",\n      \"image\": \"https://th.bing.com/th/id/OJA.-1678676695NS?w=24&h=24&o=6&pid=JobAns\",\n      \"jobProvider\": \"Bebee::Jobrapido\",\n      \"location\": \"Zug, ZG\",\n      \"postedTimeAgo\": \"6 November\",\n      \"title\": \"Flutter Developer\"\n    },\n    {\n      \"company\": \"Circleup\",\n      \"employmentType\": \"Full-time\",\n      \"id\": \"NzMzOTA3MzkyLlJldHJv\",\n      \"image\": \"\",\n      \"jobProvider\": \"Jobrapido\",\n      \"location\": \"Bern, BE\",\n      \"postedTimeAgo\": \"17 October\",\n      \"title\": \"Lead Full-Stack SW Engineer & Partner (Base Salary & Equity) - (Django & Flutter/React)\"\n    },\n    {\n      \"company\": \"Pixel Plus AG\",\n      \"employmentType\": \"\",\n      \"id\": \"NjY1NTMzMDQzLlJldHJv\",\n      \"image\": \"https://th.bing.com/th/id/OJA.1654796514NS?w=24&h=24&o=6&pid=JobAns\",\n      \"jobProvider\": \"Bebee\",\n      \"location\": \"ZH\",\n      \"postedTimeAgo\": \"1 day ago\",\n      \"title\": \"Flutter Developer For Finance App\"\n    }\n  ],\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"meta\": {\n    \"count\": 18,\n    \"nextToken\": \"dD0yNDhDMkM1OTc..\",\n    \"position\": 0\n  },\n  \"warnings\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "name": "Successful response",
+              "originalRequest": {
+                "body": {},
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-rapidapi-host",
+                    "value": "{{x-rapidapi-host}}"
+                  },
+                  {
+                    "key": "x-rapidapi-key",
+                    "value": "{{x-rapidapi-key}}"
+                  },
+                  {
+                    "key": "postman-collection",
+                    "value": "generated-rapidapi"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "bing",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+                      "key": "query",
+                      "value": "Java"
+                    },
+                    {
+                      "description": "**Required if token is not set**\n\nLocation of the job offer, like country or city in any combination.",
+                      "key": "location",
+                      "value": "United states"
+                    },
+                    {
+                      "description": "**Optional**\n\nThe maximum age of when a result was added to Bing, will return everything by default.\n\n**Allowed values**\n\nweek, day or empty",
+                      "key": "datePosted",
+                      "value": "week"
+                    },
+                    {
+                      "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.\n\n**Allowed values**\n\ncontractor, fulltime, parttime or temporary separated by a semicolon (;)",
+                      "key": "employmentTypes",
+                      "value": "contractor;fulltime;parttime;temporary"
+                    },
+                    {
+                      "description": "**Optional**\n\nBoolean to get only remote-jobs, will default to `false` if not set.\n\n**Allowed values**\n\ntrue or false",
+                      "key": "remoteOnly",
+                      "value": "false"
+                    },
+                    {
+                      "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+                      "key": "token",
+                      "value": ""
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v2/bing/search?location=zurich&query=java&datePosted=day"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "description": "Get job details by its ID, use the `/v2/bing/search` endpoint to search for jobs and get valid IDs.",
+          "name": "Get Bing job details",
+          "request": {
+            "body": {},
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-rapidapi-host",
+                "value": "{{x-rapidapi-host}}"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{x-rapidapi-key}}"
+              },
+              {
+                "key": "postman-collection",
+                "value": "generated-rapidapi"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "bing",
+                "get"
+              ],
+              "query": [
+                {
+                  "description": "**Required**\n\nID of the job, to get allowed values, use the `/v2/bing/search` endpoint.",
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "raw": "{{baseUrl}}/v2/bing/get?id=MTEyNDYwODI1Mi5SZXRybw=="
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"_links\": {\n    \"self\": \"/v2/bing/get?id=LTE0OTY4MTM0NDIuUmV0cm8=\"\n  },\n  \"data\": {\n    \"applyUrl\": \"https://ch.linkedin.com/jobs/view/senior-mobile-software-engineer-–-fokus-flutter-und-android-at-ti-m-4268105808?trk=bingjobs\",\n    \"companyName\": \"ti&m\",\n    \"description\": \"Job description Werde Teil unserer Organisation...\",\n    \"descriptionHtml\": \"<div class=\\\"jbpnl_descrt_label\\\"><h3>Job description</h3></div><div aria-label=\\\"Job description\\\" class=\\\"jbpnl_description jb_selectable\\\" role=\\\"region\\\" tabindex=\\\"0\\\"><em>Werde Teil unserer Organisation...\",\n    \"employmentType\": \"Part-time\",\n    \"id\": \"LTE0OTY4MTM0NDIuUmV0cm8=\",\n    \"location\": \"Zürich, ZH\",\n    \"postedTimeAgo\": \"15 July\",\n    \"title\": \"Senior Mobile Software Engineer – Fokus Flutter Und Android\"\n  },\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"warnings\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "name": "Successful response",
+              "originalRequest": {
+                "body": {},
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-rapidapi-host",
+                    "value": "{{x-rapidapi-host}}"
+                  },
+                  {
+                    "key": "x-rapidapi-key",
+                    "value": "{{x-rapidapi-key}}"
+                  },
+                  {
+                    "key": "postman-collection",
+                    "value": "generated-rapidapi"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "bing",
+                    "get"
+                  ],
+                  "query": [
+                    {
+                      "description": "**Required**\n\nID of the job, to get allowed values, use the `/v2/bing/search` endpoint.",
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v2/bing/get?id=MTEyNDYwODI1Mi5SZXRybw=="
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "Job search Bing"
     }
   ],
   "variable": [
