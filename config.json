@@ -1,0 +1,105 @@
+{
+  "site": {
+    "title": "API Collection Docs",
+    "tagline": "Documentation, interactive OpenAPI references and Postman collections for APIs on RapidAPI.",
+    "logo": "icons/icon.png",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/Pat992/api_collection_docs" }
+    ]
+  },
+
+  "theme": {
+    "default": "auto"
+  },
+
+  "files": {
+    "readme": "README.md",
+    "openapi": "openapi.json",
+    "postman": "postman.collection.json"
+  },
+
+  "renderers": {
+    "markdown": {
+      "element": "zero-md",
+      "script": "https://cdn.jsdelivr.net/npm/zero-md@3?register",
+      "srcAttribute": "src",
+      "styles": {
+        "light": [
+          "https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-light.min.css",
+          "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github.min.css",
+          "assets/css/markdown.css"
+        ],
+        "dark": [
+          "https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-dark.min.css",
+          "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github-dark.min.css",
+          "assets/css/markdown.css"
+        ]
+      }
+    },
+    "openapi": {
+      "element": "rapi-doc",
+      "script": "https://unpkg.com/rapidoc@15/dist/rapidoc-min.js",
+      "srcAttribute": "spec-url",
+      "attributes": {
+        "render-style": "read",
+        "show-header": "false",
+        "show-info": "true",
+        "allow-try": "true",
+        "allow-authentication": "true",
+        "allow-server-selection": "true",
+        "persist-auth": "true",
+        "schema-style": "table",
+        "default-schema-tab": "schema"
+      },
+      "themeAttributes": {
+        "light": { "color-scheme": "light", "primary-color": "#5000ef" },
+        "dark": { "color-scheme": "dark", "primary-color": "#9e6dff" }
+      }
+    }
+  },
+
+  "apis": [
+    {
+      "id": "jobs",
+      "name": "Jobs API",
+      "folder": "jobs_api",
+      "icon": "icons/apis/jobs.webp",
+      "rapidApiUrl": "https://rapidapi.com/Pat92/api/jobs-api14"
+    },
+    {
+      "id": "forex",
+      "name": "Forex API",
+      "folder": "forex_api",
+      "icon": "icons/apis/forex.webp",
+      "rapidApiUrl": "https://rapidapi.com/Pat92/api/forex-api2"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn API",
+      "folder": "linkedin_api",
+      "icon": "icons/apis/linkedin.webp",
+      "rapidApiUrl": "https://rapidapi.com/Pat92/api/linkedin-api15"
+    },
+    {
+      "id": "indeed",
+      "name": "Indeed API",
+      "folder": "indeed_api",
+      "icon": "icons/apis/indeed.webp",
+      "rapidApiUrl": "https://rapidapi.com/Pat92/api/indeed-api7"
+    },
+    {
+      "id": "page-summary",
+      "name": "Page Summary API",
+      "folder": "page-summary_api",
+      "icon": "icons/apis/page-summary.webp",
+      "rapidApiUrl": "https://rapidapi.com/Pat92/api/page-summary-api"
+    },
+    {
+      "id": "soundcloud",
+      "name": "Soundcloud API",
+      "folder": "soundcloud_api",
+      "icon": "icons/apis/soundcloud.webp",
+      "rapidApiUrl": "https://rapidapi.com/Pat92/api/soundcloud-api3"
+    }
+  ]
+}

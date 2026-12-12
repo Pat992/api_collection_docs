@@ -1,0 +1,557 @@
+{
+  "components": {
+    "parameters": {
+      "RapidApiHost": {
+        "description": "Host of the API on RapidAPI.",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "required": true,
+        "schema": {
+          "default": "indeed-api7.p.rapidapi.com",
+          "enum": [
+            "indeed-api7.p.rapidapi.com"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "securitySchemes": {
+      "RapidApiKey": {
+        "description": "Your RapidAPI key, see https://docs.rapidapi.com/docs/keys-and-key-rotation",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "This API allows you to discover worldwide employment opportunities from Indeed, as well as income information for different locations and jobs.",
+    "title": "indeed",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/v1/jobs/search": {
+      "get": {
+        "description": "Get a list with details of jobs from Indeed.",
+        "operationId": "getV1JobsSearch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "example": "Java",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nLocation of the job offer, like city, towns or provinces.",
+            "in": "query",
+            "name": "location",
+            "required": false,
+            "schema": {
+              "example": "Zurich",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Required if token is not set**\n\nParameter to get the titles for the required county.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+            "in": "query",
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "example": "ch",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.\n\n**Allowed values**\n\nrelevance or date",
+            "in": "query",
+            "name": "sortType",
+            "required": false,
+            "schema": {
+              "example": "relevance",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nDistance of the job offers from the location.\n\n**Allowed format**\n\n^[0-9]+$",
+            "in": "query",
+            "name": "radius",
+            "required": false,
+            "schema": {
+              "example": "20",
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "**Optional**\n\nType of the distance, can either be `km` or `miles`, will be set to `km` by default.\n\n**Allowed values**\n\nkm or miles",
+            "in": "query",
+            "name": "radiusType",
+            "required": false,
+            "schema": {
+              "example": "km",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v2/indeed/search?token=dD1BQlFBQVFBVUFBQUFBQ...",
+                    "self": "/v2/indeed/search?countryCode=us&query=java"
+                  },
+                  "data": [
+                    {
+                      "applyUrl": "https://click.appcast.io/t/Jo4WXZskvtPZ9WgFwqnpCUVCv-vN0fkkJ6ip_S65XSY=",
+                      "company": {
+                        "addresses": [
+                          "Bethesda, MD"
+                        ],
+                        "image": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/debbff68624041821d0c56fbccbcc330",
+                        "name": "Lockheed Martin"
+                      },
+                      "dateOnIndeedTimestamp": -2023594907,
+                      "datePublishedTimestamp": -749158656,
+                      "description": "Job ID: 691465BR\nDate posted: Nov. 30, 2025...",
+                      "id": "56a1b7550fa78bba",
+                      "location": {
+                        "country": "United States",
+                        "countryCode": "US",
+                        "location": "King of Prussia, PA"
+                      },
+                      "title": "Java Software Engineer III"
+                    },
+                    {
+                      "applyUrl": "https://click.appcast.io/t/q7vuN9iOmz3dRG2xAe7KoxP7I6Z7SQdG-wpiMdJf9nw=",
+                      "company": {
+                        "addresses": [
+                          "Bethesda, MD"
+                        ],
+                        "image": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/debbff68624041821d0c56fbccbcc330",
+                        "name": "Lockheed Martin"
+                      },
+                      "dateOnIndeedTimestamp": -2023595367,
+                      "datePublishedTimestamp": -749158656,
+                      "description": "Job ID: 698997BR\nDate posted: Nov. 30, 2025...",
+                      "id": "6c588ac5af1876cc",
+                      "location": {
+                        "country": "United States",
+                        "countryCode": "US",
+                        "location": "King of Prussia, PA"
+                      },
+                      "title": "Java Software Engineer III- Space Mission Applications"
+                    },
+                    {
+                      "applyUrl": "https://click.appcast.io/t/TgmDjYI9cOSltDS4D0tQ4RxKivariwQLFIXeX5CIrPk=",
+                      "company": {
+                        "addresses": [],
+                        "image": "",
+                        "name": "GEICO"
+                      },
+                      "dateOnIndeedTimestamp": -2023807598,
+                      "datePublishedTimestamp": -2106525952,
+                      "description": "At GEICO, we offer a rewarding career...",
+                      "id": "5f9b5f874e6ab3a5",
+                      "location": {
+                        "country": "United States",
+                        "countryCode": "US",
+                        "location": "Chevy Chase, MD"
+                      },
+                      "title": "Staff Engineer - Applied AI"
+                    },
+                    {
+                      "applyUrl": "https://click.appcast.io/t/oP7qQFlODRAEfszK6tVzUXyMH5xMSoExd3UgIeLXVRQ=",
+                      "company": {
+                        "addresses": [],
+                        "image": "",
+                        "name": "GEICO"
+                      },
+                      "dateOnIndeedTimestamp": -2023808358,
+                      "datePublishedTimestamp": -2106525952,
+                      "description": "At GEICO, we offer a rewarding career...",
+                      "id": "2bcbfe330ed5c52f",
+                      "location": {
+                        "country": "United States",
+                        "countryCode": "US",
+                        "location": "New York, NY"
+                      },
+                      "title": "Senior Staff ML Engineer, Fraud Risk Modeling"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 20,
+                    "nextToken": "dD1BQlFBQVFBVUFBQUFBQ...",
+                    "position": 0
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search and list jobs",
+        "tags": [
+          "Job search"
+        ]
+      }
+    },
+    "/v1/jobs/get": {
+      "get": {
+        "description": "Get job details by its ID, use the `/v1/jobs/search` endpoint to search for jobs and get valid IDs.",
+        "operationId": "getV1JobsGet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nID of the job, to get allowed values, use the `search` endpoint.",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/indeed/get?id=aWQ9NTI1YjhhN2I1MGY2NzAwYTtjYz11cw%3D%3D"
+                  },
+                  "data": {
+                    "applyUrl": "https://careers.alaska.edu/jobs/junior-software-engineer-alaska-satellite-facility-asf-fairbanks-alaska-united-states",
+                    "company": {
+                      "addresses": [
+                        "2025 Yukon Drive, Fairbanks, AK 99775"
+                      ],
+                      "image": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/20a95ff792bbde097a2d4106d339944a",
+                      "name": "University of Alaska"
+                    },
+                    "dateOnIndeedTimestamp": 1788250823727,
+                    "datePublishedTimestamp": 1788238800000,
+                    "description": "533372\nFairbanks, Alaska, United States\nHybrid\nOn Campus\nRemote\nRemote within Alaska....",
+                    "id": "aWQ9NTI1YjhhN2I1MGY2NzAwYTtjYz11cw==",
+                    "location": {
+                      "country": "United States",
+                      "countryCode": "US",
+                      "location": "Fairbanks, AK"
+                    },
+                    "title": "Junior Software Engineer - Alaska Satellite Facility (ASF)"
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get job details",
+        "tags": [
+          "Job search"
+        ]
+      }
+    },
+    "/v1/salary/autocomplete": {
+      "get": {
+        "description": "Find job titles from your query to use in `/v1/salary/range`.",
+        "operationId": "getV1SalaryAutocomplete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nSearch query for valid job titles.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "programming",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Required**\n\nParameter to get the titles for the required county.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+            "in": "query",
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "example": "de",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/salary/titles?query=programming&countryCode=ch"
+                  },
+                  "data": {
+                    "jobTitles": [
+                      {
+                        "count": 31,
+                        "jobTitle": "software engineer"
+                      },
+                      {
+                        "count": 19,
+                        "jobTitle": "full stack developer"
+                      },
+                      {
+                        "count": 15,
+                        "jobTitle": "machine learning engineer"
+                      },
+                      {
+                        "count": 14,
+                        "jobTitle": "senior software engineer"
+                      },
+                      {
+                        "count": 13,
+                        "jobTitle": "data scientist"
+                      },
+                      {
+                        "count": 9,
+                        "jobTitle": "data engineer"
+                      },
+                      {
+                        "count": 9,
+                        "jobTitle": "r&d engineer"
+                      },
+                      {
+                        "count": 8,
+                        "jobTitle": "back end developer"
+                      },
+                      {
+                        "count": 8,
+                        "jobTitle": "senior engineer"
+                      },
+                      {
+                        "count": 7,
+                        "jobTitle": "ai developer"
+                      },
+                      {
+                        "count": 6,
+                        "jobTitle": "automation engineer"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "application developer"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "computer vision engineer"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "model"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "physicist"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "quantitative analyst"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "research engineer"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "research intern"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "senior java developer"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "student researcher"
+                      },
+                      {
+                        "count": 4,
+                        "jobTitle": "devops engineer"
+                      },
+                      {
+                        "count": 4,
+                        "jobTitle": "electronics engineer"
+                      },
+                      {
+                        "count": 4,
+                        "jobTitle": "engineer"
+                      },
+                      {
+                        "count": 4,
+                        "jobTitle": "infrastructure engineer"
+                      },
+                      {
+                        "count": 4,
+                        "jobTitle": "senior research engineer"
+                      }
+                    ]
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 25
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get job titles",
+        "tags": [
+          "Salary range"
+        ]
+      }
+    },
+    "/v1/salary/range": {
+      "get": {
+        "description": "Get salary ranges for jobs, use `/v1/salary/autocomplete` to get a list of valid job titles.",
+        "operationId": "getV1SalaryRange",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nJob title, valid titles can be found with the `job title search` endpoint.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "developer",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Required**\n\nParameter to get the titles for the required county.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+            "in": "query",
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "example": "de",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/salary/range?query=full%20stack%20developer&countryCode=ch"
+                  },
+                  "data": {
+                    "country": "Switzerland",
+                    "countryCode": "CH",
+                    "currency": "CHF",
+                    "dailySalary": {
+                      "max": 1006.060859127188,
+                      "mean": 849.55082984955,
+                      "median": 841.320182765177,
+                      "min": 703.555499159465
+                    },
+                    "hourlySalary": {
+                      "max": 81.7029013044972,
+                      "mean": 68.9926130955627,
+                      "median": 68.3241965278114,
+                      "min": 57.1362308637385
+                    },
+                    "lastUpdatedTimestamp": 1761956344,
+                    "monthlySalary": {
+                      "max": 9668.88383959108,
+                      "mean": 8164.72305340431,
+                      "median": 8085.62130736033,
+                      "min": 6761.61519888569
+                    },
+                    "weeklySalary": {
+                      "max": 2498.644050376289,
+                      "mean": 2109.937094995819,
+                      "median": 2089.495531067015,
+                      "min": 1747.344354107386
+                    },
+                    "yearlySalary": {
+                      "max": 136562.9666689806,
+                      "mean": 115318.253968254,
+                      "median": 114201.0237597132,
+                      "min": 95500.8092302153
+                    }
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get job salaries",
+        "tags": [
+          "Salary range"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidApiKey": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "RapidAPI",
+      "url": "https://indeed-api7.p.rapidapi.com"
+    }
+  ]
+}

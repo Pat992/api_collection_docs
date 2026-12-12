@@ -1,0 +1,189 @@
+{
+  "components": {
+    "parameters": {
+      "RapidApiHost": {
+        "description": "Host of the API on RapidAPI.",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "required": true,
+        "schema": {
+          "default": "google-translate-api9.p.rapidapi.com",
+          "enum": [
+            "google-translate-api9.p.rapidapi.com"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "securitySchemes": {
+      "RapidApiKey": {
+        "description": "Your RapidAPI key, see https://docs.rapidapi.com/docs/keys-and-key-rotation",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Translation API, powered by Google Translate. With the API, you have the flexibility to choose between a comprehensive response, including alternate writing styles and alternative translations, or a simple and streamlined output for quick and efficient language conversion.",
+    "title": "google-translate",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/v2/translate/full": {
+      "post": {
+        "description": "Get a full translation with additional information, including alternative writing styles, synonyms, definitions and more.",
+        "operationId": "postV2TranslateFull",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "description": "**Required**\n\nThe input text (words, or sentences) you want to translate.",
+                    "example": "Hello",
+                    "type": "string"
+                  },
+                  "inputLanguage": {
+                    "description": "**Optional**\n\nThe language-code of the input, if not set, the API will get the language automatically.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+                    "example": "en",
+                    "type": "string"
+                  },
+                  "outputLanguage": {
+                    "description": "**Required**\n\nThe language-code you want to translate to.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+                    "example": "de",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "input",
+                  "outputLanguage"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/translate/full"
+                  },
+                  "data": {
+                    "input": "hallo",
+                    "inputAlternatives": [],
+                    "inputDefinition": "",
+                    "inputLanguage": "en",
+                    "inputSynonyms": [],
+                    "output": "Hola",
+                    "outputAlternatives": [],
+                    "outputLanguage": "es",
+                    "outputSynonyms": []
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Full translation",
+        "tags": [
+          "Translate"
+        ]
+      }
+    },
+    "/v2/translate/mini": {
+      "post": {
+        "description": "Get a simple and straightforward 1 to 1 translation of the input.",
+        "operationId": "postV2TranslateMini",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "input": {
+                    "description": "**Required**\n\nThe input text (words, or sentences) you want to translate.",
+                    "example": "Hello",
+                    "type": "string"
+                  },
+                  "inputLanguage": {
+                    "description": "**Optional**\n\nThe language-code of the input, if not set, the API will get the language automatically.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+                    "example": "en",
+                    "type": "string"
+                  },
+                  "outputLanguage": {
+                    "description": "**Required**\n\nThe language-code you want to translate to.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+                    "example": "de",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "input",
+                  "outputLanguage"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/translate/mini"
+                  },
+                  "data": {
+                    "input": "good day",
+                    "output": "Guter Tag"
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Minified translation",
+        "tags": [
+          "Translate"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidApiKey": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "RapidAPI",
+      "url": "https://google-translate-api9.p.rapidapi.com"
+    }
+  ]
+}

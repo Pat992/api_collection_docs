@@ -1,0 +1,11 @@
+/* Loaded inside zero-md's shadow DOM, after github-markdown-css. */
+:host { display: block; }
+
+.markdown-body {
+  background: transparent !important;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.markdown-body table { display: block; width: max-content; max-width: 100%; overflow: auto; }
+.markdown-body pre { border-radius: 8px; }

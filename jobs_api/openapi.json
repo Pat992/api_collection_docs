@@ -1,0 +1,1704 @@
+{
+  "components": {
+    "parameters": {
+      "RapidApiHost": {
+        "description": "Host of the API on RapidAPI.",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "required": true,
+        "schema": {
+          "default": "jobs-api14.p.rapidapi.com",
+          "enum": [
+            "jobs-api14.p.rapidapi.com"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "securitySchemes": {
+      "RapidApiKey": {
+        "description": "Your RapidAPI key, see https://docs.rapidapi.com/docs/keys-and-key-rotation",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "This API allows you to discover employment opportunities from various providers, as well as income information.",
+    "title": "jobs",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/v2/indeed/search": {
+      "get": {
+        "description": "Get a list with details of jobs from Indeed.",
+        "operationId": "getV2IndeedSearch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "example": "Java",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nLocation of the job offer, like city, towns or provinces.",
+            "in": "query",
+            "name": "location",
+            "required": false,
+            "schema": {
+              "example": "Zurich",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Required if token is not set**\n\nParameter to get the titles for the required county.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+            "in": "query",
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "example": "ch",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.\n\n**Allowed values**\n\nrelevance or date",
+            "in": "query",
+            "name": "sortType",
+            "required": false,
+            "schema": {
+              "example": "relevance",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nDistance of the job offers from the location.\n\n**Allowed format**\n\n^[0-9]+$",
+            "in": "query",
+            "name": "radius",
+            "required": false,
+            "schema": {
+              "example": "20",
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "**Optional**\n\nType of the distance, can either be `km` or `miles`, will be set to `km` by default.\n\n**Allowed values**\n\nkm or miles",
+            "in": "query",
+            "name": "radiusType",
+            "required": false,
+            "schema": {
+              "example": "km",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v2/indeed/search?token=dD1BQlFBQVFBVUFBQUFBQ...",
+                    "self": "/v2/indeed/search?countryCode=us&query=java"
+                  },
+                  "data": [
+                    {
+                      "applyUrl": "https://click.appcast.io/t/Jo4WXZskvtPZ9WgFwqnpCUVCv-vN0fkkJ6ip_S65XSY=",
+                      "company": {
+                        "addresses": [
+                          "Bethesda, MD"
+                        ],
+                        "image": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/debbff68624041821d0c56fbccbcc330",
+                        "name": "Lockheed Martin"
+                      },
+                      "dateOnIndeedTimestamp": -2023594907,
+                      "datePublishedTimestamp": -749158656,
+                      "description": "Job ID: 691465BR\nDate posted: Nov. 30, 2025...",
+                      "id": "56a1b7550fa78bba",
+                      "location": {
+                        "country": "United States",
+                        "countryCode": "US",
+                        "location": "King of Prussia, PA"
+                      },
+                      "title": "Java Software Engineer III"
+                    },
+                    {
+                      "applyUrl": "https://click.appcast.io/t/q7vuN9iOmz3dRG2xAe7KoxP7I6Z7SQdG-wpiMdJf9nw=",
+                      "company": {
+                        "addresses": [
+                          "Bethesda, MD"
+                        ],
+                        "image": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/debbff68624041821d0c56fbccbcc330",
+                        "name": "Lockheed Martin"
+                      },
+                      "dateOnIndeedTimestamp": -2023595367,
+                      "datePublishedTimestamp": -749158656,
+                      "description": "Job ID: 698997BR\nDate posted: Nov. 30, 2025...",
+                      "id": "6c588ac5af1876cc",
+                      "location": {
+                        "country": "United States",
+                        "countryCode": "US",
+                        "location": "King of Prussia, PA"
+                      },
+                      "title": "Java Software Engineer III- Space Mission Applications"
+                    },
+                    {
+                      "applyUrl": "https://click.appcast.io/t/TgmDjYI9cOSltDS4D0tQ4RxKivariwQLFIXeX5CIrPk=",
+                      "company": {
+                        "addresses": [],
+                        "image": "",
+                        "name": "GEICO"
+                      },
+                      "dateOnIndeedTimestamp": -2023807598,
+                      "datePublishedTimestamp": -2106525952,
+                      "description": "At GEICO, we offer a rewarding career...",
+                      "id": "5f9b5f874e6ab3a5",
+                      "location": {
+                        "country": "United States",
+                        "countryCode": "US",
+                        "location": "Chevy Chase, MD"
+                      },
+                      "title": "Staff Engineer - Applied AI"
+                    },
+                    {
+                      "applyUrl": "https://click.appcast.io/t/oP7qQFlODRAEfszK6tVzUXyMH5xMSoExd3UgIeLXVRQ=",
+                      "company": {
+                        "addresses": [],
+                        "image": "",
+                        "name": "GEICO"
+                      },
+                      "dateOnIndeedTimestamp": -2023808358,
+                      "datePublishedTimestamp": -2106525952,
+                      "description": "At GEICO, we offer a rewarding career...",
+                      "id": "2bcbfe330ed5c52f",
+                      "location": {
+                        "country": "United States",
+                        "countryCode": "US",
+                        "location": "New York, NY"
+                      },
+                      "title": "Senior Staff ML Engineer, Fraud Risk Modeling"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 20,
+                    "nextToken": "dD1BQlFBQVFBVUFBQUFBQ...",
+                    "position": 0
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search Indeed jobs",
+        "tags": [
+          "Job search Indeed"
+        ]
+      }
+    },
+    "/v2/indeed/get": {
+      "get": {
+        "description": "Get job details by its ID, use the `/v2/indeed/search` endpoint to search for jobs and get valid IDs.",
+        "operationId": "getV2IndeedGet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nID of the job, to get allowed values, use the `search` endpoint.",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/indeed/get?id=aWQ9NTI1YjhhN2I1MGY2NzAwYTtjYz11cw%3D%3D"
+                  },
+                  "data": {
+                    "applyUrl": "https://careers.alaska.edu/jobs/junior-software-engineer-alaska-satellite-facility-asf-fairbanks-alaska-united-states",
+                    "company": {
+                      "addresses": [
+                        "2025 Yukon Drive, Fairbanks, AK 99775"
+                      ],
+                      "image": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/20a95ff792bbde097a2d4106d339944a",
+                      "name": "University of Alaska"
+                    },
+                    "dateOnIndeedTimestamp": 1788250823727,
+                    "datePublishedTimestamp": 1788238800000,
+                    "description": "533372\nFairbanks, Alaska, United States\nHybrid\nOn Campus\nRemote\nRemote within Alaska...",
+                    "id": "aWQ9NTI1YjhhN2I1MGY2NzAwYTtjYz11cw==",
+                    "location": {
+                      "country": "United States",
+                      "countryCode": "US",
+                      "location": "Fairbanks, AK"
+                    },
+                    "title": "Junior Software Engineer - Alaska Satellite Facility (ASF)"
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get Indeed job details",
+        "tags": [
+          "Job search Indeed"
+        ]
+      }
+    },
+    "/v2/naukri/search": {
+      "get": {
+        "description": "Get a list of jobs, use the `/v2/naukri/get` for more information on a specific job.",
+        "operationId": "getV2NaukriSearch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "example": "Java",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination.",
+            "in": "query",
+            "name": "location",
+            "required": false,
+            "schema": {
+              "example": "United states",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nThe maximum age of when a result was added to Naukri, will return everything by default.\n\n**Allowed values**\n\nmonth, week or day",
+            "in": "query",
+            "name": "datePosted",
+            "required": false,
+            "schema": {
+              "example": "week",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter by remote options, like remote, hybrid, or onSite. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.\n\n**Allowed values**\n\nremote, hybrid or onSite separated by a semicolon (;)",
+            "in": "query",
+            "name": "remoteOptions",
+            "required": false,
+            "schema": {
+              "example": "remote;hybrid;onSite",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.",
+            "in": "query",
+            "name": "sortType",
+            "required": false,
+            "schema": {
+              "example": "relevance",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v2/naukri/search?token=dD0yO3E9UnVzdDtsPTtzdD07ZHA9O3JvPXJlbW90ZTtoeWJyaWQ7b25TaXRl",
+                    "self": "/v2/naukri/search?query=Rust&remoteOptions=remote;hybrid;onSite"
+                  },
+                  "data": [
+                    {
+                      "companyApplyUrl": "https://apply.workable.com/fortanix/j/6EFD1E6148/",
+                      "companyName": "Fortanix",
+                      "createdTs": 1787648026000,
+                      "description": "Requirements . 8+ years of professional software engineering experience...",
+                      "experience": {
+                        "experience": "8-13 Yrs",
+                        "maximum": 13,
+                        "minimum": 8
+                      },
+                      "id": "250826502780",
+                      "image": "https://img.naukimg.com/logo_images/groups/v1/mobile/3535104.gif",
+                      "location": "Bengaluru",
+                      "naukriUrl": "https://www.naukri.com/job-listings-sr-software-engineer-backend-rust-fortanix-bengaluru-8-to-13-years-250826502780",
+                      "postedTimeAgo": "30+ Days Ago",
+                      "ratings": {
+                        "aggregateRatings": "3.3",
+                        "reviewsCount": 22,
+                        "url": "https://www.ambitionbox.com/reviews/fortanix-reviews?utm_campaign=srp_ratings&utm_medium=app&utm_source=naukri"
+                      },
+                      "salary": {
+                        "currency": "INR",
+                        "maximum": 0.0,
+                        "minimum": 0.0,
+                        "salaryHidden": true
+                      },
+                      "tagsAndSkills": "Data modeling,Conference Management,Data Security,Microsoft Azure,Architecture,Cloud,Development,AWS",
+                      "title": "Sr Software Engineer - Backend (Rust)"
+                    },
+                    {
+                      "companyApplyUrl": "https://www.trantorinc.com/careers/roles/senior-software-engineer-rust",
+                      "companyName": "Trantor",
+                      "createdTs": 1795436862000,
+                      "description": "Shift: 1 PM onwards \n . Strong commercial experience developing and maintaining production Rust services...",
+                      "experience": {
+                        "experience": "6-11 Yrs",
+                        "maximum": 11,
+                        "minimum": 6
+                      },
+                      "id": "231126502432",
+                      "image": "https://img.naukimg.com/logo_images/groups/v1/mobile/2318378.gif",
+                      "location": "Remote",
+                      "naukriUrl": "https://www.naukri.com/job-listings-senior-software-engineer-rust-trantor-software-private-limited-remote-6-to-11-years-231126502432",
+                      "postedTimeAgo": "18 Days Ago",
+                      "ratings": {
+                        "aggregateRatings": "3.6",
+                        "reviewsCount": 271,
+                        "url": "https://www.ambitionbox.com/reviews/trantor-reviews?utm_campaign=srp_ratings&utm_medium=app&utm_source=naukri"
+                      },
+                      "salary": {
+                        "currency": "INR",
+                        "maximum": 0.0,
+                        "minimum": 0.0,
+                        "salaryHidden": true
+                      },
+                      "tagsAndSkills": "Software,Automation,HTTP,Software testing,Programming,Program,Senior,Networking",
+                      "title": "Senior Software Engineer (Rust)"
+                    },
+                    {
+                      "companyApplyUrl": "https://apply.workable.com/fortanix/j/773D5F3151/",
+                      "companyName": "Fortanix",
+                      "createdTs": 1787736031000,
+                      "description": "Has 3+ years of professional software engineering experience...",
+                      "experience": {
+                        "experience": "3-8 Yrs",
+                        "maximum": 8,
+                        "minimum": 3
+                      },
+                      "id": "260826502070",
+                      "image": "https://img.naukimg.com/logo_images/groups/v1/mobile/3535104.gif",
+                      "location": "Hybrid - Hybrid",
+                      "naukriUrl": "https://www.naukri.com/job-listings-software-engineer-rust-ki-fortanix-hybrid-3-to-8-years-260826502070",
+                      "postedTimeAgo": "30+ Days Ago",
+                      "ratings": {
+                        "aggregateRatings": "3.3",
+                        "reviewsCount": 22,
+                        "url": "https://www.ambitionbox.com/reviews/fortanix-reviews?utm_campaign=srp_ratings&utm_medium=app&utm_source=naukri"
+                      },
+                      "salary": {
+                        "currency": "INR",
+                        "maximum": 0.0,
+                        "minimum": 0.0,
+                        "salaryHidden": true
+                      },
+                      "tagsAndSkills": "Rust,Distribution,Quality,Tracing,Ai Solutions,Distribution system,Agile,Cyber Security",
+                      "title": "Software Engineer - Rust (KI)"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 10,
+                    "nextToken": "dD0yO3E9UnVzdDtsPTtzdD07ZHA9O3JvPXJlbW90ZTtoeWJyaWQ7b25TaXRl",
+                    "position": 1
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search Naukri jobs",
+        "tags": [
+          "Job search Naukri"
+        ]
+      }
+    },
+    "/v2/naukri/get": {
+      "get": {
+        "description": "Get job details by its ID, use the `/v2/naukri/search` endpoint to search for jobs.",
+        "operationId": "getV2NaukriGet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nID of the job, to get allowed values, use the `search` endpoint.\n\n**Allowed format**\n\n^\\d+$",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/naukri/get?id=041226504443"
+                  },
+                  "data": {
+                    "companyApplyUrl": "https://www.naukri.com/cloudgateway-apply/apply-services/v0/apply/saveCompanyApply?id=&file=041226504443&logstr=jdrestapi",
+                    "companyName": "Envision Technology Solutions",
+                    "created": "2026-12-04 18:52:30",
+                    "description": "",
+                    "experience": {
+                      "experience": "2-5 Yrs",
+                      "maximum": 5,
+                      "minimum": 2
+                    },
+                    "fullDescription": "Job description \n  \nJob Title Senior DevOps Engineer \n  \nLocation ENGINE Bangalore \nExperience Level 810 years \nEmployment Type FullTime \n  \nJob Summary...",
+                    "id": "041226504443",
+                    "image": "https://img.naukimg.com/logo_images/groups/v1/mobile/11460746.gif",
+                    "industry": "IT Services & Consulting",
+                    "locations": [
+                      "Mumbai",
+                      "Nagpur",
+                      "Thane",
+                      "Nashik",
+                      "Pune",
+                      "Chhatrapati Sambhajinagar"
+                    ],
+                    "naukriUrl": "https://www.naukri.com/job-listings-ltim-specialist-industrial-iot-pune-envision...",
+                    "newRatings": [],
+                    "ratings": {
+                      "aggregateRatings": "3.8",
+                      "reviewsCount": 5,
+                      "url": "https://www.ambitionbox.com/reviews/envision-technology-solutions-reviews?jobId=naukri_041226504443&utm_source=naukri&utm_campaign=jd_ratings"
+                    },
+                    "salary": {
+                      "currency": "INR",
+                      "maximum": 0.0,
+                      "minimum": 0.0,
+                      "salaryHidden": true
+                    },
+                    "title": "LTIM_Specialist - Industrial IoT_Pune"
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get Naukri job details",
+        "tags": [
+          "Job search Naukri"
+        ]
+      }
+    },
+    "/v2/xing/search": {
+      "get": {
+        "description": "Get a list of jobs, use the `/v2/xing/get` for more information on a specific job.",
+        "operationId": "getV2XingSearch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required if token is not set**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "Java",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination - locations should be written in german, as Xing is a german speaking job-market.",
+            "in": "query",
+            "name": "location",
+            "required": false,
+            "schema": {
+              "example": "Schweiz",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nThe maximum age of when a result was added to Xing, will return everything by default.\n\n**Allowed values**\n\nweek, day, month or empty",
+            "in": "query",
+            "name": "datePosted",
+            "required": false,
+            "schema": {
+              "example": "week",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\ncontractor, fulltime, intern, parttime, seasonal, temporary or voluntary separated by a semicolon (;)",
+            "in": "query",
+            "name": "employmentTypes",
+            "required": false,
+            "schema": {
+              "example": "contractor;fulltime;intern;parttime;seasonal;temporary;voluntary",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter by career-levels, like intern, manager, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nstudent, entry, professional, manager, executive or seniorExecutive separated by a semicolon (;)",
+            "in": "query",
+            "name": "careerLevels",
+            "required": false,
+            "schema": {
+              "example": "student;entry;professional;manager;executive;seniorExecutive",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nWorkplace type, like remote, hybrid or on-site. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nremote, hybrid or onSite separated by a semicolon (;)",
+            "in": "query",
+            "name": "remoteOptions",
+            "required": false,
+            "schema": {
+              "example": "remote;hybrid;onSite",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nMinimum yearly salary for the posted jobs. Will return everything by default.\n\n**Allowed format**\n\n^[0-9]+$",
+            "in": "query",
+            "name": "minimumSalary",
+            "required": false,
+            "schema": {
+              "example": "1000",
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v2/xing/search?token=dD0xO3E9a290bGluO2w9O2RwPWRheTtldD07Y2w9O3JvPTttcz0w",
+                    "self": "/v2/xing/search?query=kotlin&datePosted=day"
+                  },
+                  "data": [
+                    {
+                      "company": "Amadeus Fire AG",
+                      "dateUpdated": "2026-01-03T12:05:52Z",
+                      "employmentType": "Full-time",
+                      "id": "a2Fpc2Vyc2xhdXRlcm4...",
+                      "image": "https://www.xing.com/imagecache/public/...",
+                      "location": "Kaiserslautern",
+                      "salary": {
+                        "currency": "EUR",
+                        "maximum": 70000,
+                        "minimum": 60000
+                      },
+                      "title": "Java/Kotlin Full-Stack Entwickler (m/w/d)"
+                    },
+                    {
+                      "company": "Finanz Informatik GmbH & Co. KG",
+                      "dateUpdated": "2026-01-03T09:19:07Z",
+                      "employmentType": "Full-time",
+                      "id": "bXVlbnN0ZXItc29mdHdhcmV...",
+                      "image": "https://www.xing.com/imagecache/public/...",
+                      "location": "Münster",
+                      "salary": {
+                        "currency": "EUR",
+                        "maximum": 73500,
+                        "minimum": 49500
+                      },
+                      "title": "Softwareentwickler (m/w/d) im Umfeld Nachwuchskunden"
+                    },
+                    {
+                      "company": "Finanz Informatik GmbH & Co. KG",
+                      "dateUpdated": "2026-01-03T09:19:06Z",
+                      "employmentType": "Full-time",
+                      "id": "bXVlbnN0ZXItamF2YS1zb2...",
+                      "image": "https://www.xing.com/imagecache/public/...",
+                      "location": "Münster",
+                      "salary": {
+                        "currency": "EUR",
+                        "maximum": 77500,
+                        "minimum": 49000
+                      },
+                      "title": "Java Softwareentwickler (m/w/d)"
+                    },
+                    {
+                      "company": "Coperitus GmbH",
+                      "dateUpdated": "2026-01-03T09:25:04Z",
+                      "employmentType": "Full-time",
+                      "id": "Y29idXJnLXNvZnR3YXJlZW50d2lja2xlci1...",
+                      "image": "https://www.xing.com/assets/companies/img/default-logo_96x96.png",
+                      "location": "Coburg",
+                      "salary": {
+                        "currency": "EUR",
+                        "maximum": 65500,
+                        "minimum": 49500
+                      },
+                      "title": "Softwareentwickler Java / Full-Stack Softwareentwickler Java / Softwarearchitekt (m/w/d)"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 4,
+                    "nextToken": "dD0xO3E9a290bGluO2w9O2RwPWRheTtldD07Y2w9O3JvPTttcz0w",
+                    "position": 0
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search Xing jobs",
+        "tags": [
+          "Job search Xing"
+        ]
+      }
+    },
+    "/v2/xing/get": {
+      "get": {
+        "description": "Get job details by its ID, use the `/v2/xing/search` endpoint to search for jobs and get valid IDs.",
+        "operationId": "getV2XingGet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nID of the job, to get allowed values, use the `/v2/xing/search` endpoint.",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/xing/get?id=Y29idXJnLXNvZnR3YXJ..."
+                  },
+                  "data": {
+                    "applyUrl": "https://www.it-jobs.de/_sde-72645/...",
+                    "benefits": "",
+                    "company": "Coperitus GmbH",
+                    "country": "Germany",
+                    "countryCode": "DE",
+                    "dateUpdated": "2026-01-03T09:25:04Z",
+                    "description": "Coperitus - Unternehmen, Team und Karrieremöglichkeiten...",
+                    "employmentType": "EmploymentType:FULL_TIME.ef2fe9",
+                    "id": "Y29idXJnLXNvZnR3YXJ...",
+                    "location": "Coburg",
+                    "remoteOptions": [
+                      "PARTLY_REMOTE"
+                    ],
+                    "responsibility": "",
+                    "salary": {
+                      "currency": "EUR",
+                      "maximum": 65500,
+                      "minimum": 49500
+                    },
+                    "skills": "",
+                    "title": "Softwareentwickler Java / Full-Stack Softwareentwickler Java / Softwarearchitekt (m/w/d)"
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get Xing job details",
+        "tags": [
+          "Job search Xing"
+        ]
+      }
+    },
+    "/v2/linkedin/search": {
+      "get": {
+        "description": "Get a list of jobs, use the `/v2/linkedin/get` for full details on a specific job.",
+        "operationId": "getV2LinkedinSearch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "example": "java",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nID of a specific location to get exact results within given location. Use `Search and list Geo IDs` endpoint for valid IDs. Will be empty by default, and override the location if set.\n\n**Allowed format**\n\n^\\d+$",
+            "in": "query",
+            "name": "geoId",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nSemicolon-seperated IDs of organizations like companies and schools the job-postings should be from, use the `Search and list organization IDs` endpoint for valid IDs. Will return everything by default.\n\n**Allowed format**\n\n^\\d+(;\\d+)*;?$",
+            "in": "query",
+            "name": "organizationIds",
+            "required": false,
+            "schema": {
+              "example": "1441",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nLocation of the job offer, like country or city. Will be `Worldwide` if empty.",
+            "in": "query",
+            "name": "location",
+            "required": false,
+            "schema": {
+              "example": "Worldwide",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nThe maximum age of when a result was added to LinkedIn, will return everything by default.\n\n**Allowed values**\n\nmonth, week or day",
+            "in": "query",
+            "name": "datePosted",
+            "required": false,
+            "schema": {
+              "example": "month",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\ncontractor, fulltime, parttime, intern or temporary separated by a semicolon (;)",
+            "in": "query",
+            "name": "employmentTypes",
+            "required": false,
+            "schema": {
+              "example": "contractor;fulltime;parttime;intern;temporary",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter by experience-levels, like intern, director, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nintern, entry, associate, midSenior or director separated by a semicolon (;)",
+            "in": "query",
+            "name": "experienceLevels",
+            "required": false,
+            "schema": {
+              "example": "intern;entry;associate;midSenior;director",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter by workplace-types, like remote, hybrid, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything by default.\n\n**Allowed values**\n\nremote, hybrid or onSite separated by a semicolon (;)",
+            "in": "query",
+            "name": "workplaceTypes",
+            "required": false,
+            "schema": {
+              "example": "remote;hybrid;onSite",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v2/linkedin/search?token=dD0xMDtxPXJlYW...",
+                    "self": "/v2/linkedin/search?query=react"
+                  },
+                  "data": [
+                    {
+                      "companyName": "Netflix",
+                      "datePosted": "2025-12-18",
+                      "id": "4344905017",
+                      "linkedinCompanyName": "netflix",
+                      "linkedinUrl": "https://www.linkedin.com/jobs/view/hr-coordinator-netflix-animation-studios-at-netflix-4344905017",
+                      "location": "Burbank, CA",
+                      "postedTimeAgo": "2 weeks ago",
+                      "title": "HR Coordinator - Netflix Animation Studios"
+                    },
+                    {
+                      "companyName": "Prospect Equities®",
+                      "datePosted": "2025-12-10",
+                      "id": "4342895176",
+                      "linkedinCompanyName": "prospect-equities-",
+                      "linkedinUrl": "https://www.linkedin.com/jobs/view/front-end-developer-intern-at-prospect-equities%C2%AE-4342895176",
+                      "location": "Chicago, IL",
+                      "postedTimeAgo": "3 weeks ago",
+                      "title": "Front-End Developer Intern"
+                    },
+                    {
+                      "companyName": "LinkedIn",
+                      "datePosted": "2025-12-17",
+                      "id": "4344456572",
+                      "linkedinCompanyName": "linkedin",
+                      "linkedinUrl": "https://www.linkedin.com/jobs/view/software-engineer-frontend-at-linkedin-4344456572",
+                      "location": "Mountain View, CA",
+                      "postedTimeAgo": "2 weeks ago",
+                      "title": "Software Engineer - Frontend"
+                    },
+                    {
+                      "companyName": "Notion",
+                      "datePosted": "2025-12-19",
+                      "id": "4334367155",
+                      "linkedinCompanyName": "notionhq",
+                      "linkedinUrl": "https://www.linkedin.com/jobs/view/software-engineer-fullstack-early-career-at-notion-4334367155",
+                      "location": "New York, NY",
+                      "postedTimeAgo": "2 weeks ago",
+                      "title": "Software Engineer, Fullstack, Early Career"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 10,
+                    "nextToken": "dD0xMDtxPXJlYW...",
+                    "position": 0
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search LinkedIn jobs",
+        "tags": [
+          "Job search LinkedIn"
+        ]
+      }
+    },
+    "/v2/linkedin/get": {
+      "get": {
+        "description": "Get job details by its ID, use the `/v2/linkedin/search` endpoint to search for jobs.",
+        "operationId": "getV2LinkedinGet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nID of the job, to get allowed values, use the `search` endpoint.\n\n**Allowed format**\n\n^\\d+$",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/linkedin/get?id=4344905017"
+                  },
+                  "data": {
+                    "acceptingApplications": true,
+                    "applicants": 200,
+                    "companyName": "Netflix",
+                    "description": "Netflix Animation Studios is on a mission...",
+                    "employmentType": "Full-time",
+                    "id": "4344905017",
+                    "industries": "Entertainment Providers",
+                    "jobFunction": "Other",
+                    "linkedinCompanyName": "netflix",
+                    "linkedinUrl": "https://www.linkedin.com/jobs/view/hr-coordinator-netflix-animation-studios-at-netflix-4344905017",
+                    "location": "Burbank, CA",
+                    "postedTimeAgo": "2 weeks ago",
+                    "seniorityLevel": "Not Applicable",
+                    "title": "HR Coordinator - Netflix Animation Studios"
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get LinkedIn job details",
+        "tags": [
+          "Job search LinkedIn"
+        ]
+      }
+    },
+    "/v2/linkedin/organizations": {
+      "get": {
+        "description": "Get a list of organization IDs, use the IDs in the organizationIds in `/v2/linkedin/search` to filter by companies or schools.",
+        "operationId": "getV2LinkedinOrganizations",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nOrganization name or query, can be companies or schools, etc.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "google",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/linkedin/organizations?query=google"
+                  },
+                  "data": [
+                    {
+                      "displayName": "Google",
+                      "id": 1441
+                    },
+                    {
+                      "displayName": "Google DeepMind",
+                      "id": 1594050
+                    },
+                    {
+                      "displayName": "Google Operations Center",
+                      "id": 14547137
+                    },
+                    {
+                      "displayName": "Google Fiber",
+                      "id": 2171947
+                    },
+                    {
+                      "displayName": "Google for Startups",
+                      "id": 18336369
+                    },
+                    {
+                      "displayName": "Google Developers Group",
+                      "id": 11162656
+                    },
+                    {
+                      "displayName": "Mandiant (part of Google Cloud)",
+                      "id": 28103
+                    },
+                    {
+                      "displayName": "Google Cloud Security",
+                      "id": 18451491
+                    },
+                    {
+                      "displayName": "Google Summer of Code",
+                      "id": 19184331
+                    },
+                    {
+                      "displayName": "Google Cloud Skills Boost",
+                      "id": 98808973
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 10
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search and list organization IDs",
+        "tags": [
+          "Job search LinkedIn"
+        ]
+      }
+    },
+    "/v2/linkedin/geo": {
+      "get": {
+        "description": "Get a list of Geo IDs, use the ID in the geoId in `/v2/linkedin/search` to get exact locations.",
+        "operationId": "getV2LinkedinGeo",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nLocations, such as city, village, region, district or area, etc.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "basel",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v1/jobs/geo?query=z%C3%BCrich"
+                  },
+                  "data": [
+                    {
+                      "displayName": "Zürich Metropolitan Area",
+                      "id": 90009888
+                    },
+                    {
+                      "displayName": "Zurich, Switzerland",
+                      "id": 102436504
+                    },
+                    {
+                      "displayName": "Zurich, Zurich, Switzerland",
+                      "id": 107814425
+                    },
+                    {
+                      "displayName": "8030, Zurich, Zurich, Switzerland",
+                      "id": 116492306
+                    },
+                    {
+                      "displayName": "Winterthur, Zurich, Switzerland",
+                      "id": 100371585
+                    },
+                    {
+                      "displayName": "Bülach, Zurich, Switzerland",
+                      "id": 105226086
+                    },
+                    {
+                      "displayName": "Uster, Zurich, Switzerland",
+                      "id": 104700579
+                    },
+                    {
+                      "displayName": "8001, Zurich, Zurich, Switzerland",
+                      "id": 105827409
+                    },
+                    {
+                      "displayName": "8004, Zurich, Zurich, Switzerland",
+                      "id": 104514624
+                    },
+                    {
+                      "displayName": "8050, Zurich, Zurich, Switzerland",
+                      "id": 103445908
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 10
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search and list Geo IDs",
+        "tags": [
+          "Job search LinkedIn"
+        ]
+      }
+    },
+    "/v2/salary/titles": {
+      "get": {
+        "description": "Find job titles from your query to use in `/v2/salary/range`.",
+        "operationId": "getV2SalaryTitles",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nSearch query for valid job titles.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "programming",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Required**\n\nParameter to get the titles for the required county.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+            "in": "query",
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "example": "de",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/salary/titles?query=programming&countryCode=ch"
+                  },
+                  "data": {
+                    "jobTitles": [
+                      {
+                        "count": 31,
+                        "jobTitle": "software engineer"
+                      },
+                      {
+                        "count": 19,
+                        "jobTitle": "full stack developer"
+                      },
+                      {
+                        "count": 15,
+                        "jobTitle": "machine learning engineer"
+                      },
+                      {
+                        "count": 14,
+                        "jobTitle": "senior software engineer"
+                      },
+                      {
+                        "count": 13,
+                        "jobTitle": "data scientist"
+                      },
+                      {
+                        "count": 9,
+                        "jobTitle": "data engineer"
+                      },
+                      {
+                        "count": 9,
+                        "jobTitle": "r&d engineer"
+                      },
+                      {
+                        "count": 8,
+                        "jobTitle": "back end developer"
+                      },
+                      {
+                        "count": 8,
+                        "jobTitle": "senior engineer"
+                      },
+                      {
+                        "count": 7,
+                        "jobTitle": "ai developer"
+                      },
+                      {
+                        "count": 6,
+                        "jobTitle": "automation engineer"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "application developer"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "computer vision engineer"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "model"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "physicist"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "quantitative analyst"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "research engineer"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "research intern"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "senior java developer"
+                      },
+                      {
+                        "count": 5,
+                        "jobTitle": "student researcher"
+                      },
+                      {
+                        "count": 4,
+                        "jobTitle": "devops engineer"
+                      },
+                      {
+                        "count": 4,
+                        "jobTitle": "electronics engineer"
+                      },
+                      {
+                        "count": 4,
+                        "jobTitle": "engineer"
+                      },
+                      {
+                        "count": 4,
+                        "jobTitle": "infrastructure engineer"
+                      },
+                      {
+                        "count": 4,
+                        "jobTitle": "senior research engineer"
+                      }
+                    ]
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 25
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get job titles",
+        "tags": [
+          "Salary range"
+        ]
+      }
+    },
+    "/v2/salary/range": {
+      "get": {
+        "description": "Get salary ranges for jobs, use `/v2/salary/titles` to get a list of valid job titles.",
+        "operationId": "getV2SalaryRange",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nJob title, valid titles can be found with the `job title search` endpoint.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "developer",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Required**\n\nParameter to get the titles for the required county.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+            "in": "query",
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "example": "de",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/salary/range?query=full%20stack%20developer&countryCode=ch"
+                  },
+                  "data": {
+                    "country": "Switzerland",
+                    "countryCode": "CH",
+                    "currency": "CHF",
+                    "dailySalary": {
+                      "max": 1006.060859127188,
+                      "mean": 849.55082984955,
+                      "median": 841.320182765177,
+                      "min": 703.555499159465
+                    },
+                    "hourlySalary": {
+                      "max": 81.7029013044972,
+                      "mean": 68.9926130955627,
+                      "median": 68.3241965278114,
+                      "min": 57.1362308637385
+                    },
+                    "lastUpdatedTimestamp": 1761956344,
+                    "monthlySalary": {
+                      "max": 9668.88383959108,
+                      "mean": 8164.72305340431,
+                      "median": 8085.62130736033,
+                      "min": 6761.61519888569
+                    },
+                    "weeklySalary": {
+                      "max": 2498.644050376289,
+                      "mean": 2109.937094995819,
+                      "median": 2089.495531067015,
+                      "min": 1747.344354107386
+                    },
+                    "yearlySalary": {
+                      "max": 136562.9666689806,
+                      "mean": 115318.253968254,
+                      "median": 114201.0237597132,
+                      "min": 95500.8092302153
+                    }
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get job salaries",
+        "tags": [
+          "Salary range"
+        ]
+      }
+    },
+    "/v2/bing/search": {
+      "get": {
+        "description": "Get a list of jobs, use the `/v2/bing/get` for more information on a specific job.",
+        "operationId": "getV2BingSearch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "example": "Java",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Required if token is not set**\n\nLocation of the job offer, like country or city in any combination.",
+            "in": "query",
+            "name": "location",
+            "required": true,
+            "schema": {
+              "example": "United states",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nThe maximum age of when a result was added to Bing, will return everything by default.\n\n**Allowed values**\n\nweek, day or empty",
+            "in": "query",
+            "name": "datePosted",
+            "required": false,
+            "schema": {
+              "example": "week",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter by job-types, like fulltime, contractor, etc. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.\n\n**Allowed values**\n\ncontractor, fulltime, parttime or temporary separated by a semicolon (;)",
+            "in": "query",
+            "name": "employmentTypes",
+            "required": false,
+            "schema": {
+              "example": "contractor;fulltime;parttime;temporary",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nBoolean to get only remote-jobs, will default to `false` if not set.\n\n**Allowed values**\n\ntrue or false",
+            "in": "query",
+            "name": "remoteOnly",
+            "required": false,
+            "schema": {
+              "example": "false",
+              "format": "",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v2/bing/search?token=dD0yNDhDMkM1OTc..",
+                    "self": "/v2/bing/search?location=switzerland&query=flutter"
+                  },
+                  "data": [
+                    {
+                      "company": "ETHjuniors",
+                      "employmentType": "Full-time",
+                      "id": "LTg3NDcyOTQ2Mi5SZXRybw==",
+                      "image": "https://th.bing.com/th/id/OJA.-1678676695NS?w=24&h=24&o=6&pid=JobAns",
+                      "jobProvider": "Jobrapido",
+                      "location": "Zug, ZG",
+                      "postedTimeAgo": "6 November",
+                      "title": "Flutter Developer"
+                    },
+                    {
+                      "company": "ETHjuniors",
+                      "employmentType": "",
+                      "id": "LTE0OTkxMjc1MDUuUmV0cm8=",
+                      "image": "https://th.bing.com/th/id/OJA.-1678676695NS?w=24&h=24&o=6&pid=JobAns",
+                      "jobProvider": "Bebee::Jobrapido",
+                      "location": "Zug, ZG",
+                      "postedTimeAgo": "6 November",
+                      "title": "Flutter Developer"
+                    },
+                    {
+                      "company": "Circleup",
+                      "employmentType": "Full-time",
+                      "id": "NzMzOTA3MzkyLlJldHJv",
+                      "image": "",
+                      "jobProvider": "Jobrapido",
+                      "location": "Bern, BE",
+                      "postedTimeAgo": "17 October",
+                      "title": "Lead Full-Stack SW Engineer & Partner (Base Salary & Equity) - (Django & Flutter/React)"
+                    },
+                    {
+                      "company": "Pixel Plus AG",
+                      "employmentType": "",
+                      "id": "NjY1NTMzMDQzLlJldHJv",
+                      "image": "https://th.bing.com/th/id/OJA.1654796514NS?w=24&h=24&o=6&pid=JobAns",
+                      "jobProvider": "Bebee",
+                      "location": "ZH",
+                      "postedTimeAgo": "1 day ago",
+                      "title": "Flutter Developer For Finance App"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 18,
+                    "nextToken": "dD0yNDhDMkM1OTc..",
+                    "position": 0
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search Bing jobs",
+        "tags": [
+          "Job search Bing"
+        ]
+      }
+    },
+    "/v2/bing/get": {
+      "get": {
+        "description": "Get job details by its ID, use the `/v2/bing/search` endpoint to search for jobs and get valid IDs.",
+        "operationId": "getV2BingGet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nID of the job, to get allowed values, use the `/v2/bing/search` endpoint.",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/bing/get?id=LTE0OTY4MTM0NDIuUmV0cm8="
+                  },
+                  "data": {
+                    "applyUrl": "https://ch.linkedin.com/jobs/view/senior-mobile-software-engineer-–-fokus-flutter-und-android-at-ti-m-4268105808?trk=bingjobs",
+                    "companyName": "ti&m",
+                    "description": "Job description Werde Teil unserer Organisation...",
+                    "descriptionHtml": "<div class=\"jbpnl_descrt_label\"><h3>Job description</h3></div><div aria-label=\"Job description\" class=\"jbpnl_description jb_selectable\" role=\"region\" tabindex=\"0\"><em>Werde Teil unserer Organisation...",
+                    "employmentType": "Part-time",
+                    "id": "LTE0OTY4MTM0NDIuUmV0cm8=",
+                    "location": "Zürich, ZH",
+                    "postedTimeAgo": "15 July",
+                    "title": "Senior Mobile Software Engineer – Fokus Flutter Und Android"
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get Bing job details",
+        "tags": [
+          "Job search Bing"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidApiKey": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "RapidAPI",
+      "url": "https://jobs-api14.p.rapidapi.com"
+    }
+  ]
+}

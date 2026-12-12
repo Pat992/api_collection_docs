@@ -1,0 +1,386 @@
+{
+  "components": {
+    "parameters": {
+      "RapidApiHost": {
+        "description": "Host of the API on RapidAPI.",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "required": true,
+        "schema": {
+          "default": "forex-api2.p.rapidapi.com",
+          "enum": [
+            "forex-api2.p.rapidapi.com"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "securitySchemes": {
+      "RapidApiKey": {
+        "description": "Your RapidAPI key, see https://docs.rapidapi.com/docs/keys-and-key-rotation",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "This Forex API delivers live currency rates, economic news, and both market sentiment indicators and real trader sentiment. Make smarter forex decisions and build powerful applications.",
+    "title": "forex",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/v2/sentiment/trader": {
+      "get": {
+        "description": "Understand how real forex traders are feeling about the market through current trades.",
+        "operationId": "getV2SentimentTrader",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/api/forex/v2/sentiment/trader?warning=true"
+                  },
+                  "data": [
+                    {
+                      "longTrades": {
+                        "percentage": 28,
+                        "positions": 16386,
+                        "volumeLots": 4324.15
+                      },
+                      "shortTrades": {
+                        "percentage": 72,
+                        "positions": 34980,
+                        "volumeLots": 10973.49
+                      },
+                      "symbol": "EURUSD",
+                      "totalTrades": {
+                        "positions": 51366,
+                        "volumeLots": 15297.64
+                      }
+                    },
+                    {
+                      "longTrades": {
+                        "percentage": 39,
+                        "positions": 16168,
+                        "volumeLots": 5050.13
+                      },
+                      "shortTrades": {
+                        "percentage": 61,
+                        "positions": 31093,
+                        "volumeLots": 8051.35
+                      },
+                      "symbol": "GBPUSD",
+                      "totalTrades": {
+                        "positions": 47261,
+                        "volumeLots": 13101.48
+                      }
+                    },
+                    {
+                      "longTrades": {
+                        "percentage": 34,
+                        "positions": 4161,
+                        "volumeLots": 777.37
+                      },
+                      "shortTrades": {
+                        "percentage": 66,
+                        "positions": 3999,
+                        "volumeLots": 1478.04
+                      },
+                      "symbol": "USDJPY",
+                      "totalTrades": {
+                        "positions": 8160,
+                        "volumeLots": 2255.41
+                      }
+                    },
+                    {
+                      "longTrades": {
+                        "percentage": 20,
+                        "positions": 1477,
+                        "volumeLots": 217.3
+                      },
+                      "shortTrades": {
+                        "percentage": 80,
+                        "positions": 4727,
+                        "volumeLots": 889.17
+                      },
+                      "symbol": "GBPJPY",
+                      "totalTrades": {
+                        "positions": 6204,
+                        "volumeLots": 1106.47
+                      }
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": true,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Trader Sentiment",
+        "tags": [
+          "Sentiment"
+        ]
+      }
+    },
+    "/v2/sentiment/technical": {
+      "get": {
+        "description": "Gain insights into market sentiment through established metrics from widely used indicators.",
+        "operationId": "getV2SentimentTechnical",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/api/forex/v2/sentiment/technical"
+                  },
+                  "data": [
+                    {
+                      "lastTradePrice": 0.9249,
+                      "symbol": "AUDCAD",
+                      "todaysOpinion": "Buy",
+                      "todaysOpinionPercentage": 100
+                    },
+                    {
+                      "lastTradePrice": 0.5326,
+                      "symbol": "AUDCHF",
+                      "todaysOpinion": "Buy",
+                      "todaysOpinionPercentage": 88
+                    },
+                    {
+                      "lastTradePrice": 0.57372,
+                      "symbol": "AUDEUR",
+                      "todaysOpinion": "Buy",
+                      "todaysOpinionPercentage": 100
+                    },
+                    {
+                      "lastTradePrice": 0.49608,
+                      "symbol": "AUDGBP",
+                      "todaysOpinion": "Buy",
+                      "todaysOpinionPercentage": 80
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Technical Sentiment",
+        "tags": [
+          "Sentiment"
+        ]
+      }
+    },
+    "/v2/calendar/options": {
+      "get": {
+        "description": "Get all supported countries and volatilities for the `/v2/calendar/get` endpoint.",
+        "operationId": "getV2CalendarOptions",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/api/forex/v2/calendar/options"
+                  },
+                  "data": {
+                    "allowedCountries": [
+                      "us",
+                      "uk",
+                      "emu"
+                    ],
+                    "allowedVolatilities": [
+                      "none",
+                      "low",
+                      "medium",
+                      "high"
+                    ],
+                    "details": "`allowedCountries` and `allowedVolatilities` both are case insensitiv..."
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Economic Calendar Options",
+        "tags": [
+          "Economic Calendar"
+        ]
+      }
+    },
+    "/v2/calendar/get": {
+      "get": {
+        "description": "Get economic calendar events with dates, currencies, volatility, and actual, consensus, and previous values.",
+        "operationId": "getV2CalendarGet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Optional**\n\nFilter results by only returning news specific countries, multiple countries are possible, separated by a semicolon (;), if empty, the API will return news for all supported countries.\n\n**Allowed values**\n\nus, uk, emu, de, cn, jp, ca, au, nz, ch, fr, it, es, ua, in, ru, tr, za, br, kr, id, sg, mx, se, no, dk, gr, pt, ie, at, be, nl, fi, cz, pl, hu, ro, cl, co, ar, is, hk, sk, il, sa, vn, kw, eg, ae, qa or th separated by a semicolon (;)",
+            "in": "query",
+            "name": "includeCountries",
+            "required": false,
+            "schema": {
+              "example": "us;ch;de",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter results by only returning news with specific impacts, multiple values are possible, separated by a semicolon (;), if empty, the API will return news for all volatilities.\n\n**Allowed values**\n\nnone, low, medium or high separated by a semicolon (;)",
+            "in": "query",
+            "name": "includeVolatilities",
+            "required": false,
+            "schema": {
+              "example": "none;low;medium;high",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nDate of the first calendar entry, if empty, it will be set to one week ago.\n\n**Allowed format**\n\n^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "in": "query",
+            "name": "startDate",
+            "required": false,
+            "schema": {
+              "example": "2026-01-01",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nDate of the last calendar entry, if empty, it will be set to today.\n\n**Allowed format**\n\n^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "in": "query",
+            "name": "endDate",
+            "required": false,
+            "schema": {
+              "example": "2026-01-12",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/api/forex/v2/calendar/get?includeVolatilities=HIGH"
+                  },
+                  "data": [
+                    {
+                      "actual": 50.1,
+                      "consensus": 49.2,
+                      "countryCode": "CN",
+                      "currencyCode": "CNY",
+                      "dateUtc": "2025-12-31T01:30:00Z",
+                      "id": "a16fc136-f85a-422b-9233-9e025ad1d68d",
+                      "name": "NBS Manufacturing PMI",
+                      "previous": 49.2,
+                      "revised": 0.0,
+                      "unit": "HIGH",
+                      "volatility": "HIGH"
+                    },
+                    {
+                      "actual": 50.2,
+                      "consensus": 49.8,
+                      "countryCode": "CN",
+                      "currencyCode": "CNY",
+                      "dateUtc": "2025-12-31T01:30:00Z",
+                      "id": "09a13d3b-0487-46b3-b770-20f7fa27c7e4",
+                      "name": "NBS Non-Manufacturing PMI",
+                      "previous": 49.5,
+                      "revised": 0.0,
+                      "unit": "HIGH",
+                      "volatility": "HIGH"
+                    },
+                    {
+                      "actual": 50.1,
+                      "consensus": 0.0,
+                      "countryCode": "CN",
+                      "currencyCode": "CNY",
+                      "dateUtc": "2025-12-31T01:45:00Z",
+                      "id": "280eb979-7f29-47af-94fc-6a53466b7cf9",
+                      "name": "RatingDog Manufacturing PMI",
+                      "previous": 49.9,
+                      "revised": 0.0,
+                      "unit": "HIGH",
+                      "volatility": "HIGH"
+                    },
+                    {
+                      "actual": 52.0,
+                      "consensus": 0.0,
+                      "countryCode": "CN",
+                      "currencyCode": "CNY",
+                      "dateUtc": "2026-01-05T01:45:00Z",
+                      "id": "9e6ffc7a-146e-4226-a5d1-67ac5d9da27d",
+                      "name": "RatingDog Services PMI",
+                      "previous": 52.1,
+                      "revised": 0.0,
+                      "unit": "HIGH",
+                      "volatility": "HIGH"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Economic Calendar",
+        "tags": [
+          "Economic Calendar"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidApiKey": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "RapidAPI",
+      "url": "https://forex-api2.p.rapidapi.com"
+    }
+  ]
+}

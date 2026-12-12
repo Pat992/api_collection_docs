@@ -1,0 +1,559 @@
+{
+  "components": {
+    "parameters": {
+      "RapidApiHost": {
+        "description": "Host of the API on RapidAPI.",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "required": true,
+        "schema": {
+          "default": "search-api17.p.rapidapi.com",
+          "enum": [
+            "search-api17.p.rapidapi.com"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "securitySchemes": {
+      "RapidApiKey": {
+        "description": "Your RapidAPI key, see https://docs.rapidapi.com/docs/keys-and-key-rotation",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Search API to find results across multiple Search-engines like Google, Bing, Yahoo or DuckDuckGo",
+    "title": "search",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/v1/search/bing": {
+      "get": {
+        "description": "Search Bing and get results in a unified JSON format.",
+        "operationId": "getV1SearchBing",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required if token is not set**\n\nAny Keywords to get results from.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "test",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Required if token is not set**\n\nCountry code from what country the results are from.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+            "in": "query",
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "example": "us",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nThe maximum age of when a result was added to the search-engine, will return everything by default.",
+            "in": "query",
+            "name": "datePosted",
+            "required": false,
+            "schema": {
+              "example": "month",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter sensitive content, is moderate by default.\n\n**Allowed values**\n\noff, moderate or strict",
+            "in": "query",
+            "name": "safeSearch",
+            "required": false,
+            "schema": {
+              "example": "off",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v1/search/bing?token=dD1NVUlEJTVCRVE...",
+                    "self": "/v1/search/bing?query=rust&countryCode=us"
+                  },
+                  "data": [
+                    {
+                      "description": "Rust is blazingly fast and memory-efficient…",
+                      "title": "Rust Programming Language",
+                      "url": "https://www.bing.com/ck/a?!&&p=c79..."
+                    },
+                    {
+                      "description": "The only aim in Rust is to survive...",
+                      "title": "Rust — Explore, Build and Survive",
+                      "url": "https://www.bing.com/ck/a?!&&p=27..."
+                    },
+                    {
+                      "description": "Rust is a general-purpose programming language…",
+                      "title": "Rust (programming language) - Wikipedia",
+                      "url": "https://www.bing.com/ck/a?!&&p=29..."
+                    },
+                    {
+                      "description": "The only aim in Rust is to survive...",
+                      "title": "Save 50% on Rust on Steam",
+                      "url": "https://www.bing.com/ck/a?!&&p=50..."
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 10,
+                    "nextToken": "dD1NVUlEJTVCRVE...",
+                    "position": 0
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search Bing",
+        "tags": [
+          "Search"
+        ]
+      }
+    },
+    "/v1/search/duckduckgo": {
+      "get": {
+        "description": "Search DuckDuckGo and get results in a unified JSON format.",
+        "operationId": "getV1SearchDuckduckgo",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required if token is not set**\n\nAny Keywords to get results from.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "test",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Required if token is not set**\n\nCountry code from what country the results are from.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+            "in": "query",
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "example": "us",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nThe maximum age of when a result was added to the search-engine, will return everything by default.",
+            "in": "query",
+            "name": "datePosted",
+            "required": false,
+            "schema": {
+              "example": "month",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter sensitive content, is moderate by default.\n\n**Allowed values**\n\noff, moderate or strict",
+            "in": "query",
+            "name": "safeSearch",
+            "required": false,
+            "schema": {
+              "example": "off",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "key": "value"
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search DuckDuckGo",
+        "tags": [
+          "Search"
+        ]
+      }
+    },
+    "/v1/search/google": {
+      "get": {
+        "description": "Search Google and get results in a unified JSON format.",
+        "operationId": "getV1SearchGoogle",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required if token is not set**\n\nAny Keywords to get results from.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "test",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Required if token is not set**\n\nCountry code from what country the results are from.\n\n**Allowed format**\n\n^[A-Za-z]{2}$",
+            "in": "query",
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "example": "us",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nThe maximum age of when a result was added to the search-engine, will return everything by default.",
+            "in": "query",
+            "name": "datePosted",
+            "required": false,
+            "schema": {
+              "example": "month",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter sensitive content, is moderate by default.\n\n**Allowed values**\n\noff, moderate or strict",
+            "in": "query",
+            "name": "safeSearch",
+            "required": false,
+            "schema": {
+              "example": "off",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v1/search/google?token=dD1wc2h5TGZ...",
+                    "self": "/v1/search/google?query=rust&countryCode=us"
+                  },
+                  "data": [
+                    {
+                      "description": "<b>Rust</b> is blazingly fast and memory-efficient...",
+                      "title": "Rust Programming Language",
+                      "url": "https://rust-lang.org/"
+                    },
+                    {
+                      "description": "The only aim in <b>Rust</b> is to survive...",
+                      "title": "Rust — Explore, Build and Survive",
+                      "url": "https://rust.facepunch.com/"
+                    },
+                    {
+                      "description": "The only aim in <b>Rust</b> is to survive...",
+                      "title": "Save 50% on Rust on Steam",
+                      "url": "https://store.steampowered.com/app/252490/Rust/"
+                    },
+                    {
+                      "description": "It&#39;s a simple terminal tool to test download/upload speeds...",
+                      "title": "The Rust Programming Language - Reddit",
+                      "url": "https://www.reddit.com/r/rust/"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 10,
+                    "nextToken": "dD1wc2h5TGZ...",
+                    "position": 0
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search Google",
+        "tags": [
+          "Search"
+        ]
+      }
+    },
+    "/v1/search/yahoo": {
+      "get": {
+        "description": "Search Yahoo and get results in a unified JSON format.",
+        "operationId": "getV1SearchYahoo",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required if token is not set**\n\nAny Keywords to get results from.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "test",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nThe maximum age of when a result was added to the search-engine, will return everything by default.",
+            "in": "query",
+            "name": "datePosted",
+            "required": false,
+            "schema": {
+              "example": "month",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v1/search/yahoo?token=dD0lNUIlM0El...",
+                    "self": "/v1/search/yahoo?query=rust"
+                  },
+                  "data": [
+                    {
+                      "description": "Rust is a fast, memory-safe, and productive...",
+                      "title": "",
+                      "url": "https://rust-lang.org/"
+                    },
+                    {
+                      "description": "The only aim in Rust is to survive...",
+                      "title": "",
+                      "url": "https://rust.facepunch.com/"
+                    },
+                    {
+                      "description": "Rust is a general-purpose programming language...",
+                      "title": "",
+                      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)"
+                    },
+                    {
+                      "description": "About This GameExploreBuildSurvive",
+                      "title": "",
+                      "url": "https://store.steampowered.com/app/252490/Rust/"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 7,
+                    "nextToken": "dD0lNUIlM0El...",
+                    "position": 0
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search Yahoo",
+        "tags": [
+          "Search"
+        ]
+      }
+    },
+    "/v1/search/yahoo-japan": {
+      "get": {
+        "description": "Search Yahoo-Japan and get results in a unified JSON format.",
+        "operationId": "getV1SearchYahooJapan",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required if token is not set**\n\nAny Keywords to get results from.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "example": "test",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nThe maximum age of when a result was added to the search-engine, will return everything by default.",
+            "in": "query",
+            "name": "datePosted",
+            "required": false,
+            "schema": {
+              "example": "month",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nFilter by only japanese results, is set to `false` by default\n\n**Allowed values**\n\nfalse or true",
+            "in": "query",
+            "name": "japaneseOnly",
+            "required": false,
+            "schema": {
+              "example": "false",
+              "format": "",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v1/search/yahoo-japan?token=dD07cT1yd...",
+                    "self": "/v1/search/yahoo-japan?query=rust&japaneseOnly=true"
+                  },
+                  "data": [
+                    {
+                      "description": "『Rust』における唯一の目的は...",
+                      "title": "Steamで50% OFF：Rust",
+                      "url": "https://store.steampowered.com/app/252490/Rust/?l=japanese"
+                    },
+                    {
+                      "description": "Rustの豊かな型システム...",
+                      "title": "Rustプログラミング言語",
+                      "url": "https://rust-lang.org/ja/"
+                    },
+                    {
+                      "description": "Rust（ラスト）は、性能、...",
+                      "title": "Rust (プログラミング言語) - Wikipedia",
+                      "url": "https://ja.wikipedia.org/wiki/Rust..."
+                    },
+                    {
+                      "description": "2025年11月初開催！1st Closed...",
+                      "title": "今すぐ事前登録！ - Rust Mobile",
+                      "url": "https://www.rustmobile.com/ja/"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 10,
+                    "nextToken": "dD07cT1yd...",
+                    "position": 0
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search Yahoo Japan",
+        "tags": [
+          "Search"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidApiKey": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "RapidAPI",
+      "url": "https://search-api17.p.rapidapi.com"
+    }
+  ]
+}

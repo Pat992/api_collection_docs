@@ -1,0 +1,227 @@
+{
+  "components": {
+    "parameters": {
+      "RapidApiHost": {
+        "description": "Host of the API on RapidAPI.",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "required": true,
+        "schema": {
+          "default": "page-summary-api.p.rapidapi.com",
+          "enum": [
+            "page-summary-api.p.rapidapi.com"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "securitySchemes": {
+      "RapidApiKey": {
+        "description": "Your RapidAPI key, see https://docs.rapidapi.com/docs/keys-and-key-rotation",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Extracts website metadata and/or page body from a given URL, useful for SEO analysis, web scraping, and content summarization.",
+    "title": "page-summary",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/v1/json": {
+      "post": {
+        "description": "Get website metadata and page content as a JSON.",
+        "operationId": "postV1Json",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "additionalHeaders": {
+                    "description": "**Optional**\n\nSet additional headers, this will add or overwrite headers in the backend.",
+                    "example": "{\"Cookies\": \"cookie1;cookie2\",\n\"CustomHeader\": \"CustomValue\"}",
+                    "type": "object"
+                  },
+                  "getBody": {
+                    "description": "**Optional**\n\nGet the website body, is set to true by default.\n\n**Allowed values**\n\ntrue or false separated by a semicolon (;)",
+                    "example": "true",
+                    "type": "boolean"
+                  },
+                  "getMetadata": {
+                    "description": "**Optional**\n\nGet the website metadata from the head, is set to true by default.\n\n**Allowed values**\n\ntrue or false separated by a semicolon (;)",
+                    "example": "true",
+                    "type": "boolean"
+                  },
+                  "url": {
+                    "description": "**Required**\n\nURL of the website you want information from.\n\n**Allowed format**\n\nhttps?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z]{2,63}\\b([-a-zA-Z0-9()@:%_\\+.~#?&\\/=]*)?",
+                    "example": "https://www.bbc.com",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v1/json"
+                  },
+                  "data": {
+                    "body": {
+                      "a": [
+                        {
+                          "href": "https://www.bbc.com/weather",
+                          "text": "Weather"
+                        },
+                        {
+                          "href": "https://www.bbc.com/newsletters",
+                          "text": "Newsletters"
+                        },
+                        {
+                          "href": "https://www.bbc.com/news/live/c5yqygxe41pt",
+                          "text": "LIVEMaduro in custody at New York detention centre as Trump says US will 'run' Venezuela"
+                        },
+                        {
+                          "href": "/news/articles/czx1rpxzyx9o",
+                          "text": "'Deeply shocked': World leaders react to US attack on Venezuela"
+                        }
+                      ],
+                      "h1": [
+                        "Make me perfect: Manufacturing beauty in China",
+                        "Is social media dead?",
+                        "Business Daily meets: Jimmy Choo",
+                        "Making Jaws"
+                      ],
+                      "h2": [
+                        "Maduro in custody at New York detention centre as Trump says US will 'run' Venezuela",
+                        "Who's in charge of Venezuela and what happens next?",
+                        "'A long road ahead': Venezuelans react to Maduro's arrest with hope and worry",
+                        "BBC Mundo reports from a quiet Venezuela-Colombia border after Maduro's arrest"
+                      ],
+                      "h3": [
+                        "The BBC is in multiple languages"
+                      ],
+                      "h4": [
+                        "'Deeply shocked': World leaders react to US attack on Venezuela",
+                        "Spies, drones and blowtorches: How the US captured Maduro",
+                        "Analysis: Venezuela could now define Trump's legacy - and America's place in the world",
+                        "Read the BBC In your own language"
+                      ],
+                      "h5": [],
+                      "h6": [],
+                      "img": [
+                        {
+                          "alt": "Venezuela's President Nicolas Maduro at the offices of the U.S. Drug Enforcement Administration (DEA) in New York",
+                          "src": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/8de6/live/93bb51e0-e939-11f0-8af9-1d7a0fb391df.jpg.webp",
+                          "text": ""
+                        },
+                        {
+                          "alt": "Trump at Mar-a-Lago press conference in a suit with blue tie",
+                          "src": "https://ichef.bbci.co.uk/news/480/cpsprodpb/68de/live/f8510680-e93a-11f0-aae2-2191c0e48a3b.jpg.webp",
+                          "text": ""
+                        }
+                      ],
+                      "ol": [],
+                      "p": [
+                        "Donald Trump says the US will \"run\" Venezuela until a \"safe\"...",
+                        "Caracas residents worry about what comes after US intervention...",
+                        "A once-busy commercial district at the Venezuela-Colombia border...",
+                        "RAF Typhoon jets joined French aircraft in a strike on an..."
+                      ],
+                      "table": [],
+                      "ul": [
+                        {
+                          "items": [
+                            "Home",
+                            "News",
+                            "Sport",
+                            "Business"
+                          ]
+                        },
+                        {
+                          "items": [
+                            "Home",
+                            "News",
+                            "Sport",
+                            "Business"
+                          ]
+                        },
+                        {
+                          "items": [
+                            "Terms of Use",
+                            "Subscription Terms",
+                            "About the BBC",
+                            "Privacy Policy"
+                          ]
+                        }
+                      ]
+                    },
+                    "metadata": {
+                      "author": "",
+                      "canonicalUrl": "https://www.bbc.com",
+                      "charset": "utf-8",
+                      "description": "Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more.",
+                      "faviconUrls": [
+                        "https://static.files.bbci.co.uk/bbcdotcom/web/20251210-151139-37baf2dfdd-web-2.36.1-1/favicon-32x32.png",
+                        "https://static.files.bbci.co.uk/bbcdotcom/web/20251210-151139-37baf2dfdd-web-2.36.1-1/favicon-16x16.png"
+                      ],
+                      "keywords": "",
+                      "language": "en-GB",
+                      "ogDescription": "Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more.",
+                      "ogImage": "",
+                      "ogLocale": "",
+                      "ogTitle": "BBC Home - Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio",
+                      "ogUrl": "",
+                      "title": "BBC Home - Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio",
+                      "viewport": "width=device-width"
+                    }
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "responseCode": 200
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Website to JSON",
+        "tags": [
+          "summary"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidApiKey": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "RapidAPI",
+      "url": "https://page-summary-api.p.rapidapi.com"
+    }
+  ]
+}
