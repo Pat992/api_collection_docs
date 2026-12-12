@@ -3,7 +3,7 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --header-h: 60px;
   --radius: 12px;
-  --container: 1200px;
+  --container: 1600px;
 
   --bg: #f6f7fb;
   --surface: #ffffff;
@@ -291,6 +291,7 @@ code {
   font-size: 0.93rem;
   display: -webkit-box;
   -webkit-line-clamp: 4;
+  line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -313,7 +314,7 @@ code {
   padding-bottom: 1.25rem;
 }
 .api-hero h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.01em; }
-.api-hero .api-description { -webkit-line-clamp: 3; margin-top: 0.35rem; max-width: 52rem; }
+.api-hero .api-description { -webkit-line-clamp: 3; line-clamp: 3; margin-top: 0.35rem; max-width: 52rem; }
 
 .api-hero-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; }
 .postman-actions { display: flex; align-items: center; gap: 0.5rem; }
