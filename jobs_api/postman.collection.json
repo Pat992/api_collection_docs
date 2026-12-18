@@ -336,7 +336,7 @@
                 {
                   "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination.",
                   "key": "location",
-                  "value": "United states"
+                  "value": "Bengaluru"
                 },
                 {
                   "description": "**Optional**\n\nThe maximum age of when a result was added to Naukri, will return everything by default.\n\n**Allowed values**\n\nmonth, week or day",
@@ -354,7 +354,7 @@
                   "value": ""
                 },
                 {
-                  "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.",
+                  "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.\n\n**Allowed values**\n\nrelevance or date",
                   "key": "sortType",
                   "value": "relevance"
                 }
@@ -418,7 +418,7 @@
                     {
                       "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination.",
                       "key": "location",
-                      "value": "United states"
+                      "value": "Bengaluru"
                     },
                     {
                       "description": "**Optional**\n\nThe maximum age of when a result was added to Naukri, will return everything by default.\n\n**Allowed values**\n\nmonth, week or day",
@@ -436,7 +436,7 @@
                       "value": ""
                     },
                     {
-                      "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.",
+                      "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.\n\n**Allowed values**\n\nrelevance or date",
                       "key": "sortType",
                       "value": "relevance"
                     }
@@ -558,6 +558,267 @@
         }
       ],
       "name": "Job search Naukri"
+    },
+    {
+      "item": [
+        {
+          "description": "Get a list of jobs, use the `/v2/naukrigulf/get` for more information on a specific job.",
+          "name": "Search Naukrigulf jobs",
+          "request": {
+            "body": {},
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-rapidapi-host",
+                "value": "{{x-rapidapi-host}}"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{x-rapidapi-key}}"
+              },
+              {
+                "key": "postman-collection",
+                "value": "generated-rapidapi"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "naukrigulf",
+                "search"
+              ],
+              "query": [
+                {
+                  "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+                  "key": "query",
+                  "value": "Java"
+                },
+                {
+                  "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination.",
+                  "key": "location",
+                  "value": "Dubai"
+                },
+                {
+                  "description": "**Optional**\n\nThe maximum age of when a result was added to Naukri, will return everything by default.\n\n**Allowed values**\n\nmonth, week or day",
+                  "key": "datePosted",
+                  "value": "week"
+                },
+                {
+                  "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.\n\n**Allowed values**\n\nrelevance or date",
+                  "key": "sortType",
+                  "value": "relevance"
+                },
+                {
+                  "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+                  "key": "token",
+                  "value": ""
+                }
+              ],
+              "raw": "{{baseUrl}}/v2/naukrigulf/search?location=Dubai&query=java&datePosted=day"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"_links\": {\n    \"next\": \"/v2/naukrigulf/search?token=dD0yO3E9O2w9O3N0PTtkcD0=\",\n    \"self\": \"/v2/naukrigulf/search\"\n  },\n  \"data\": [\n    {\n      \"companyName\": \"Sobha LLC \",\n      \"createdTs\": 1797596043,\n      \"description\": \"- \\nLead, manage, and motivate a team of minimum 15 contact center agents handling inbound/outbound customer interactions...\",\n      \"experience\": {\n        \"maximum\": 15,\n        \"minimum\": 12\n      },\n      \"id\": \"181226000191\",\n      \"image\": \"https://static.naukimg.com/ni/nipjp/189985/189985.gif\",\n      \"jobHighlights\": [\n        \"Lead and manage at least 15 contact center agents\",\n        \"Monitor service levels, productivity, and quality standards\",\n        \"Handle escalations and resolve customer issues promptly\",\n        \"Prepare and present performance reports to management\"\n      ],\n      \"location\": \"Dubai - United Arab Emirates (UAE)\",\n      \"naukrigulfUrl\": \"https://www.naukrigulf.com/contact-center-manager-jobs-in-dubai-uae-in-sobha-llc-12-to-15-years-n-cd-189985-jid-181226000191\",\n      \"title\": \"Contact Center Manager\"\n    },\n    {\n      \"companyName\": \"AL BASTI  MUKTHA LLC  \",\n      \"createdTs\": 1797596028,\n      \"description\": \"- \\nDesign innovative architectural solutions that meet client needs while adhering to local building codes and regulations...\",\n      \"experience\": {\n        \"maximum\": 8,\n        \"minimum\": 5\n      },\n      \"id\": \"181226000190\",\n      \"image\": \"https://static.naukimg.com/ni/nipjp/238023/238023.gif\",\n      \"jobHighlights\": [\n        \"Design innovative architectural solutions\",\n        \"Ensure compliance with local building codes\",\n        \"Collaborate with engineers, contractors, and clients\",\n        \"Prepare and review detailed drawings and materials submittals\"\n      ],\n      \"location\": \"Dubai - United Arab Emirates (UAE)\",\n      \"naukrigulfUrl\": \"https://www.naukrigulf.com/architect-jobs-in-dubai-uae-in-al-basti-muktha-llc-5-to-8-years-n-cd-238023-jid-181226000190\",\n      \"title\": \"Architect\"\n    },\n    {\n      \"companyName\": \"AL BASTI  MUKTHA LLC  \",\n      \"createdTs\": 1797595903,\n      \"description\": \"- \\nDevelop and implement project logistics plans, considering project timelines, site constraints and material requirements...\",\n      \"experience\": {\n        \"maximum\": 8,\n        \"minimum\": 3\n      },\n      \"id\": \"181226000189\",\n      \"image\": \"https://static.naukimg.com/ni/nipjp/238023/238023.gif\",\n      \"jobHighlights\": [\n        \"Develop project logistics plans for site constraints\",\n        \"Coordinate delivery schedules and offloading zones\",\n        \"Manage on-site storage and material movement\",\n        \"Prepare logistics schedules and inventory records\"\n      ],\n      \"location\": \"Dubai - United Arab Emirates (UAE)\",\n      \"naukrigulfUrl\": \"https://www.naukrigulf.com/logistics-engineer-jobs-in-dubai-uae-in-al-basti-muktha-llc-3-to-8-years-n-cd-238023-jid-181226000189\",\n      \"title\": \"Logistics Engineer\"\n    }\n  ],\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"meta\": {\n    \"count\": 10,\n    \"nextToken\": \"dD0yO3E9O2w9O3N0PTtkcD0=\",\n    \"position\": 1\n  },\n  \"warnings\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "name": "Successful response",
+              "originalRequest": {
+                "body": {},
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-rapidapi-host",
+                    "value": "{{x-rapidapi-host}}"
+                  },
+                  {
+                    "key": "x-rapidapi-key",
+                    "value": "{{x-rapidapi-key}}"
+                  },
+                  {
+                    "key": "postman-collection",
+                    "value": "generated-rapidapi"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "naukrigulf",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+                      "key": "query",
+                      "value": "Java"
+                    },
+                    {
+                      "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination.",
+                      "key": "location",
+                      "value": "Dubai"
+                    },
+                    {
+                      "description": "**Optional**\n\nThe maximum age of when a result was added to Naukri, will return everything by default.\n\n**Allowed values**\n\nmonth, week or day",
+                      "key": "datePosted",
+                      "value": "week"
+                    },
+                    {
+                      "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.\n\n**Allowed values**\n\nrelevance or date",
+                      "key": "sortType",
+                      "value": "relevance"
+                    },
+                    {
+                      "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+                      "key": "token",
+                      "value": ""
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v2/naukrigulf/search?location=Dubai&query=java&datePosted=day"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "description": "Get job details by its ID, use the `/v2/naukrigulf/search` endpoint to search for jobs.",
+          "name": "Get Naukrigulf job details",
+          "request": {
+            "body": {},
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-rapidapi-host",
+                "value": "{{x-rapidapi-host}}"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{x-rapidapi-key}}"
+              },
+              {
+                "key": "postman-collection",
+                "value": "generated-rapidapi"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "naukrigulf",
+                "get"
+              ],
+              "query": [
+                {
+                  "description": "**Required**\n\nID of the job, to get allowed values, use the `search` endpoint.\n\n**Allowed format**\n\n^\\d+$",
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "raw": "{{baseUrl}}/v2/naukrigulf/get?id=160926044463"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"_links\": {\n    \"self\": \"/v2/naukrigulf/get?id=151226000123\"\n  },\n  \"data\": {\n    \"candidateProfile\": \"- Bachelor's degree in Electrical Engineering, Computer Science, Information Technology...\",\n    \"companyApplyUrl\": \"\",\n    \"companyName\": \"Nextstep Consultancy Services\",\n    \"createdTs\": 1797322910,\n    \"description\": \"- Collaborate with sales teams to understand client ELV (Extra-Low Voltage) requirements and business objectives...\",\n    \"experience\": {\n      \"maximum\": 7,\n      \"minimum\": 3\n    },\n    \"id\": \"151226000123\",\n    \"image\": \"\",\n    \"industry\": \"IT - Software Services\",\n    \"jobHighlights\": [\n      \"Design and propose ELV system solutions\",\n      \"Develop technical proposals, BoMs, and cost estimations\",\n      \"Conduct technical presentations and demonstrations\"\n    ],\n    \"location\": \"Doha - Qatar\",\n    \"naukrigulfUrl\": \"https://www.naukrigulf.com/pre-sales-elv-jobs-in-doha-qatar-in-nextstep-consultancy-services-3-to-7-years-n-cd-384724-jid-151226000123\",\n    \"salary\": {\n      \"currency\": \"QAR\",\n      \"maximum\": 7000.0,\n      \"minimum\": 3000.0,\n      \"salaryHidden\": false\n    },\n    \"title\": \"Pre-Sales ELV\"\n  },\n  \"errors\": [],\n  \"hasError\": false,\n  \"hasWarning\": false,\n  \"warnings\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "name": "Successful response",
+              "originalRequest": {
+                "body": {},
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-rapidapi-host",
+                    "value": "{{x-rapidapi-host}}"
+                  },
+                  {
+                    "key": "x-rapidapi-key",
+                    "value": "{{x-rapidapi-key}}"
+                  },
+                  {
+                    "key": "postman-collection",
+                    "value": "generated-rapidapi"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "naukrigulf",
+                    "get"
+                  ],
+                  "query": [
+                    {
+                      "description": "**Required**\n\nID of the job, to get allowed values, use the `search` endpoint.\n\n**Allowed format**\n\n^\\d+$",
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v2/naukrigulf/get?id=160926044463"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "Job search Naukrigulf"
     },
     {
       "item": [

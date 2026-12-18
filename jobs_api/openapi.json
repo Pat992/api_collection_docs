@@ -314,7 +314,7 @@
             "name": "location",
             "required": false,
             "schema": {
-              "example": "United states",
+              "example": "Bengaluru",
               "format": "",
               "type": "string"
             }
@@ -353,7 +353,7 @@
             }
           },
           {
-            "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.",
+            "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.\n\n**Allowed values**\n\nrelevance or date",
             "in": "query",
             "name": "sortType",
             "required": false,
@@ -561,6 +561,234 @@
         "summary": "Get Naukri job details",
         "tags": [
           "Job search Naukri"
+        ]
+      }
+    },
+    "/v2/naukrigulf/search": {
+      "get": {
+        "description": "Get a list of jobs, use the `/v2/naukrigulf/get` for more information on a specific job.",
+        "operationId": "getV2NaukrigulfSearch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Optional**\n\nKeywords, job-title, company-name, position or any other relevant search-query.",
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "example": "Java",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nLocation of the job offer, like country or city in any combination.",
+            "in": "query",
+            "name": "location",
+            "required": false,
+            "schema": {
+              "example": "Dubai",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nThe maximum age of when a result was added to Naukri, will return everything by default.\n\n**Allowed values**\n\nmonth, week or day",
+            "in": "query",
+            "name": "datePosted",
+            "required": false,
+            "schema": {
+              "example": "week",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nSorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.\n\n**Allowed values**\n\nrelevance or date",
+            "in": "query",
+            "name": "sortType",
+            "required": false,
+            "schema": {
+              "example": "relevance",
+              "format": "",
+              "type": "string"
+            }
+          },
+          {
+            "description": "**Optional**\n\nPagination token from previous response as the `meta.nextToken` to get the next batch of results.",
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "next": "/v2/naukrigulf/search?token=dD0yO3E9O2w9O3N0PTtkcD0=",
+                    "self": "/v2/naukrigulf/search"
+                  },
+                  "data": [
+                    {
+                      "companyName": "Sobha LLC ",
+                      "createdTs": 1797596043,
+                      "description": "- \nLead, manage, and motivate a team of minimum 15 contact center agents handling inbound/outbound customer interactions...",
+                      "experience": {
+                        "maximum": 15,
+                        "minimum": 12
+                      },
+                      "id": "181226000191",
+                      "image": "https://static.naukimg.com/ni/nipjp/189985/189985.gif",
+                      "jobHighlights": [
+                        "Lead and manage at least 15 contact center agents",
+                        "Monitor service levels, productivity, and quality standards",
+                        "Handle escalations and resolve customer issues promptly",
+                        "Prepare and present performance reports to management"
+                      ],
+                      "location": "Dubai - United Arab Emirates (UAE)",
+                      "naukrigulfUrl": "https://www.naukrigulf.com/contact-center-manager-jobs-in-dubai-uae-in-sobha-llc-12-to-15-years-n-cd-189985-jid-181226000191",
+                      "title": "Contact Center Manager"
+                    },
+                    {
+                      "companyName": "AL BASTI  MUKTHA LLC  ",
+                      "createdTs": 1797596028,
+                      "description": "- \nDesign innovative architectural solutions that meet client needs while adhering to local building codes and regulations...",
+                      "experience": {
+                        "maximum": 8,
+                        "minimum": 5
+                      },
+                      "id": "181226000190",
+                      "image": "https://static.naukimg.com/ni/nipjp/238023/238023.gif",
+                      "jobHighlights": [
+                        "Design innovative architectural solutions",
+                        "Ensure compliance with local building codes",
+                        "Collaborate with engineers, contractors, and clients",
+                        "Prepare and review detailed drawings and materials submittals"
+                      ],
+                      "location": "Dubai - United Arab Emirates (UAE)",
+                      "naukrigulfUrl": "https://www.naukrigulf.com/architect-jobs-in-dubai-uae-in-al-basti-muktha-llc-5-to-8-years-n-cd-238023-jid-181226000190",
+                      "title": "Architect"
+                    },
+                    {
+                      "companyName": "AL BASTI  MUKTHA LLC  ",
+                      "createdTs": 1797595903,
+                      "description": "- \nDevelop and implement project logistics plans, considering project timelines, site constraints and material requirements...",
+                      "experience": {
+                        "maximum": 8,
+                        "minimum": 3
+                      },
+                      "id": "181226000189",
+                      "image": "https://static.naukimg.com/ni/nipjp/238023/238023.gif",
+                      "jobHighlights": [
+                        "Develop project logistics plans for site constraints",
+                        "Coordinate delivery schedules and offloading zones",
+                        "Manage on-site storage and material movement",
+                        "Prepare logistics schedules and inventory records"
+                      ],
+                      "location": "Dubai - United Arab Emirates (UAE)",
+                      "naukrigulfUrl": "https://www.naukrigulf.com/logistics-engineer-jobs-in-dubai-uae-in-al-basti-muktha-llc-3-to-8-years-n-cd-238023-jid-181226000189",
+                      "title": "Logistics Engineer"
+                    }
+                  ],
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "meta": {
+                    "count": 10,
+                    "nextToken": "dD0yO3E9O2w9O3N0PTtkcD0=",
+                    "position": 1
+                  },
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Search Naukrigulf jobs",
+        "tags": [
+          "Job search Naukrigulf"
+        ]
+      }
+    },
+    "/v2/naukrigulf/get": {
+      "get": {
+        "description": "Get job details by its ID, use the `/v2/naukrigulf/search` endpoint to search for jobs.",
+        "operationId": "getV2NaukrigulfGet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidApiHost"
+          },
+          {
+            "description": "**Required**\n\nID of the job, to get allowed values, use the `search` endpoint.\n\n**Allowed format**\n\n^\\d+$",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "example": "",
+              "format": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "_links": {
+                    "self": "/v2/naukrigulf/get?id=151226000123"
+                  },
+                  "data": {
+                    "candidateProfile": "- Bachelor's degree in Electrical Engineering, Computer Science, Information Technology...",
+                    "companyApplyUrl": "",
+                    "companyName": "Nextstep Consultancy Services",
+                    "createdTs": 1797322910,
+                    "description": "- Collaborate with sales teams to understand client ELV (Extra-Low Voltage) requirements and business objectives...",
+                    "experience": {
+                      "maximum": 7,
+                      "minimum": 3
+                    },
+                    "id": "151226000123",
+                    "image": "",
+                    "industry": "IT - Software Services",
+                    "jobHighlights": [
+                      "Design and propose ELV system solutions",
+                      "Develop technical proposals, BoMs, and cost estimations",
+                      "Conduct technical presentations and demonstrations"
+                    ],
+                    "location": "Doha - Qatar",
+                    "naukrigulfUrl": "https://www.naukrigulf.com/pre-sales-elv-jobs-in-doha-qatar-in-nextstep-consultancy-services-3-to-7-years-n-cd-384724-jid-151226000123",
+                    "salary": {
+                      "currency": "QAR",
+                      "maximum": 7000.0,
+                      "minimum": 3000.0,
+                      "salaryHidden": false
+                    },
+                    "title": "Pre-Sales ELV"
+                  },
+                  "errors": [],
+                  "hasError": false,
+                  "hasWarning": false,
+                  "warnings": []
+                }
+              }
+            },
+            "description": "Successful search response"
+          }
+        },
+        "summary": "Get Naukrigulf job details",
+        "tags": [
+          "Job search Naukrigulf"
         ]
       }
     },

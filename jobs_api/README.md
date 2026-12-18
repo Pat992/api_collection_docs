@@ -9,23 +9,26 @@ This API allows you to discover employment opportunities from various providers,
 - 2 Job search Naukri
 	- 2.1 Search Naukri jobs
 	- 2.2 Get Naukri job details
-- 3 Job search Xing
-	- 3.1 Search Xing jobs
-	- 3.2 Get Xing job details
-- 4 Job search LinkedIn
-	- 4.1 Search LinkedIn jobs
-	- 4.2 Get LinkedIn job details
-	- 4.3 Search and list organization IDs
-	- 4.4 Search and list Geo IDs
-- 5 Salary range
-	- 5.1 Get job titles
-	- 5.2 Get job salaries
-- 6 Job search Bing
-	- 6.1 Search Bing jobs
-	- 6.2 Get Bing job details
-- 7 Errors and warnings
-	- 7.1 Errors
-	- 7.2 Warnings
+- 3 Job search Naukrigulf
+	- 3.1 Search Naukrigulf jobs
+	- 3.2 Get Naukrigulf job details
+- 4 Job search Xing
+	- 4.1 Search Xing jobs
+	- 4.2 Get Xing job details
+- 5 Job search LinkedIn
+	- 5.1 Search LinkedIn jobs
+	- 5.2 Get LinkedIn job details
+	- 5.3 Search and list organization IDs
+	- 5.4 Search and list Geo IDs
+- 6 Salary range
+	- 6.1 Get job titles
+	- 6.2 Get job salaries
+- 7 Job search Bing
+	- 7.1 Search Bing jobs
+	- 7.2 Get Bing job details
+- 8 Errors and warnings
+	- 8.1 Errors
+	- 8.2 Warnings
 
 
 ## 1 Job search Indeed
@@ -242,11 +245,11 @@ Get a list of jobs, use the `/v2/naukri/get` for more information on a specific 
 | key | type | allowedValues | description | isRequired | example |
 | --- | ---| --- | --- | --- | --- |
 | query | string | - | **Optional**<br>Keywords, job-title, company-name, position or any other relevant search-query. | false | Java |
-| location | string | - | **Optional**<br>Location of the job offer, like country or city in any combination. | false | United states |
+| location | string | - | **Optional**<br>Location of the job offer, like country or city in any combination. | false | Bengaluru |
 | datePosted | string | month, week or day | **Optional**<br>The maximum age of when a result was added to Naukri, will return everything by default.<br>**Allowed values**<br>month, week or day | false | week |
 | remoteOptions | string | remote, hybrid or onSite | **Optional**<br>Filter by remote options, like remote, hybrid, or onSite. Multiple values are possible and need to be separated by semicolon (;). Will return everything if not set.<br>**Allowed values**<br>remote, hybrid or onSite separated by a semicolon (;) | false | remote;hybrid;onSite |
 | token | string | - | **Optional**<br>Pagination token from previous response as the `meta.nextToken` to get the next batch of results. | false |  |
-| sortType | string | - | **Optional**<br>Sorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default. | false | relevance |
+| sortType | string | relevance or date | **Optional**<br>Sorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.<br>**Allowed values**<br>relevance or date | false | relevance |
 
 
 #### Request example
@@ -469,9 +472,212 @@ Get job details by its ID, use the `/v2/naukri/search` endpoint to search for jo
 ```
 
 
-## 3 Job search Xing
+## 3 Job search Naukrigulf
 
-### 3.1 Search Xing jobs
+### 3.1 Search Naukrigulf jobs
+
+Get a list of jobs, use the `/v2/naukrigulf/get` for more information on a specific job.
+
+**URL:** `/v2/naukrigulf/search`
+
+#### Request parameters
+
+| key | type | allowedValues | description | isRequired | example |
+| --- | ---| --- | --- | --- | --- |
+| query | string | - | **Optional**<br>Keywords, job-title, company-name, position or any other relevant search-query. | false | Java |
+| location | string | - | **Optional**<br>Location of the job offer, like country or city in any combination. | false | Dubai |
+| datePosted | string | month, week or day | **Optional**<br>The maximum age of when a result was added to Naukri, will return everything by default.<br>**Allowed values**<br>month, week or day | false | week |
+| sortType | string | relevance or date | **Optional**<br>Sorting of the results, can either be by `relevance` or by `date`, will be set to `relevance` by default.<br>**Allowed values**<br>relevance or date | false | relevance |
+| token | string | - | **Optional**<br>Pagination token from previous response as the `meta.nextToken` to get the next batch of results. | false |  |
+
+
+#### Request example
+
+```
+/v2/naukrigulf/search?location=Dubai&query=java&datePosted=day
+```
+
+#### Example response
+
+```json
+{
+    "data": [
+        {
+            "companyName": "Sobha LLC ",
+            "createdTs": 1797596043,
+            "description": "- \nLead, manage, and motivate a team of minimum 15 contact center agents handling inbound/outbound customer interactions...",
+            "experience": {
+                "maximum": 15,
+                "minimum": 12
+            },
+            "id": "181226000191",
+            "image": "https://static.naukimg.com/ni/nipjp/189985/189985.gif",
+            "jobHighlights": [
+                "Lead and manage at least 15 contact center agents",
+                "Monitor service levels, productivity, and quality standards",
+                "Handle escalations and resolve customer issues promptly",
+                "Prepare and present performance reports to management"
+            ],
+            "location": "Dubai - United Arab Emirates (UAE)",
+            "naukrigulfUrl": "https://www.naukrigulf.com/contact-center-manager-jobs-in-dubai-uae-in-sobha-llc-12-to-15-years-n-cd-189985-jid-181226000191",
+            "title": "Contact Center Manager"
+        },
+        {
+            "companyName": "AL BASTI  MUKTHA LLC  ",
+            "createdTs": 1797596028,
+            "description": "- \nDesign innovative architectural solutions that meet client needs while adhering to local building codes and regulations...",
+            "experience": {
+                "maximum": 8,
+                "minimum": 5
+            },
+            "id": "181226000190",
+            "image": "https://static.naukimg.com/ni/nipjp/238023/238023.gif",
+            "jobHighlights": [
+                "Design innovative architectural solutions",
+                "Ensure compliance with local building codes",
+                "Collaborate with engineers, contractors, and clients",
+                "Prepare and review detailed drawings and materials submittals"
+            ],
+            "location": "Dubai - United Arab Emirates (UAE)",
+            "naukrigulfUrl": "https://www.naukrigulf.com/architect-jobs-in-dubai-uae-in-al-basti-muktha-llc-5-to-8-years-n-cd-238023-jid-181226000190",
+            "title": "Architect"
+        },
+        {
+            "companyName": "AL BASTI  MUKTHA LLC  ",
+            "createdTs": 1797595903,
+            "description": "- \nDevelop and implement project logistics plans, considering project timelines, site constraints and material requirements...",
+            "experience": {
+                "maximum": 8,
+                "minimum": 3
+            },
+            "id": "181226000189",
+            "image": "https://static.naukimg.com/ni/nipjp/238023/238023.gif",
+            "jobHighlights": [
+                "Develop project logistics plans for site constraints",
+                "Coordinate delivery schedules and offloading zones",
+                "Manage on-site storage and material movement",
+                "Prepare logistics schedules and inventory records"
+            ],
+            "location": "Dubai - United Arab Emirates (UAE)",
+            "naukrigulfUrl": "https://www.naukrigulf.com/logistics-engineer-jobs-in-dubai-uae-in-al-basti-muktha-llc-3-to-8-years-n-cd-238023-jid-181226000189",
+            "title": "Logistics Engineer"
+        }
+    ],
+    "meta": {
+        "position": 1,
+        "count": 10,
+        "nextToken": "dD0yO3E9O2w9O3N0PTtkcD0="
+    },
+    "_links": {
+        "self": "/v2/naukrigulf/search",
+        "next": "/v2/naukrigulf/search?token=dD0yO3E9O2w9O3N0PTtkcD0="
+    },
+    "errors": [],
+    "warnings": [],
+    "hasError": false,
+    "hasWarning": false
+}
+
+```
+
+### Pagination
+
+To get the next batch of results the `meta.nextToken` from the response can be used.
+For how the request should look, the `_links.next` gives an example.
+
+Generally the other URL-parameters can be left out if the `token` is set, but it will work even when the other
+parameters are present.
+
+#### nextToken example from response:
+
+```json
+{
+  "data": [],
+  "meta": {
+    "nextToken": "dG9rZW49ODY5ODU..."
+  },
+  "_links": {
+    "next": "/v2/naukrigulf/search?token=dG9rZW49ODY5ODU..."
+  },
+  "errors": [],
+  "warnings": [],
+  "hasError": false,
+  "hasWarning": false
+}
+```
+
+#### token example request:
+
+`/v2/naukrigulf/search?token=dG9rZW49ODY5ODU...`
+
+
+
+### 3.2 Get Naukrigulf job details
+
+Get job details by its ID, use the `/v2/naukrigulf/search` endpoint to search for jobs.
+
+**URL:** `/v2/naukrigulf/get`
+
+#### Request parameters
+
+| key | type | allowedValues | description | isRequired | example |
+| --- | ---| --- | --- | --- | --- |
+| id | string | - | **Required**<br>ID of the job, to get allowed values, use the `search` endpoint.<br>**Allowed format**<br>^\d+$ | true |  |
+
+
+#### Request example
+
+```
+/v2/naukrigulf/get?id=160926044463
+```
+
+#### Example response
+
+```json
+{
+    "data": {
+        "candidateProfile": "- Bachelor's degree in Electrical Engineering, Computer Science, Information Technology...",
+        "companyApplyUrl": "",
+        "companyName": "Nextstep Consultancy Services",
+        "createdTs": 1797322910,
+        "description": "- Collaborate with sales teams to understand client ELV (Extra-Low Voltage) requirements and business objectives...",
+        "experience": {
+            "maximum": 7,
+            "minimum": 3
+        },
+        "id": "151226000123",
+        "image": "",
+        "industry": "IT - Software Services",
+        "jobHighlights": [
+            "Design and propose ELV system solutions",
+            "Develop technical proposals, BoMs, and cost estimations",
+            "Conduct technical presentations and demonstrations"
+        ],
+        "location": "Doha - Qatar",
+        "naukrigulfUrl": "https://www.naukrigulf.com/pre-sales-elv-jobs-in-doha-qatar-in-nextstep-consultancy-services-3-to-7-years-n-cd-384724-jid-151226000123",
+        "salary": {
+            "currency": "QAR",
+            "maximum": 7000.0,
+            "minimum": 3000.0,
+            "salaryHidden": false
+        },
+        "title": "Pre-Sales ELV"
+    },
+    "_links": {
+        "self": "/v2/naukrigulf/get?id=151226000123"
+    },
+    "errors": [],
+    "warnings": [],
+    "hasError": false,
+    "hasWarning": false
+}
+
+```
+
+
+## 4 Job search Xing
+
+### 4.1 Search Xing jobs
 
 Get a list of jobs, use the `/v2/xing/get` for more information on a specific job.
 
@@ -592,7 +798,7 @@ parameters are present.
 
 
 
-### 3.2 Get Xing job details
+### 4.2 Get Xing job details
 
 Get job details by its ID, use the `/v2/xing/search` endpoint to search for jobs and get valid IDs.
 
@@ -644,9 +850,9 @@ Get job details by its ID, use the `/v2/xing/search` endpoint to search for jobs
 ```
 
 
-## 4 Job search LinkedIn
+## 5 Job search LinkedIn
 
-### 4.1 Search LinkedIn jobs
+### 5.1 Search LinkedIn jobs
 
 Get a list of jobs, use the `/v2/linkedin/get` for full details on a specific job.
 
@@ -768,7 +974,7 @@ parameters are present.
 
 
 
-### 4.2 Get LinkedIn job details
+### 5.2 Get LinkedIn job details
 
 Get job details by its ID, use the `/v2/linkedin/search` endpoint to search for jobs.
 
@@ -817,7 +1023,7 @@ Get job details by its ID, use the `/v2/linkedin/search` endpoint to search for 
 ```
 
 
-### 4.3 Search and list organization IDs
+### 5.3 Search and list organization IDs
 
 Get a list of organization IDs, use the IDs in the organizationIds in `/v2/linkedin/search` to filter by companies or schools.
 
@@ -863,7 +1069,7 @@ Get a list of organization IDs, use the IDs in the organizationIds in `/v2/linke
 ```
 
 
-### 4.4 Search and list Geo IDs
+### 5.4 Search and list Geo IDs
 
 Get a list of Geo IDs, use the ID in the geoId in `/v2/linkedin/search` to get exact locations.
 
@@ -943,9 +1149,9 @@ Get a list of Geo IDs, use the ID in the geoId in `/v2/linkedin/search` to get e
 ```
 
 
-## 5 Salary range
+## 6 Salary range
 
-### 5.1 Get job titles
+### 6.1 Get job titles
 
 Find job titles from your query to use in `/v2/salary/range`.
 
@@ -1009,7 +1215,7 @@ Find job titles from your query to use in `/v2/salary/range`.
 ```
 
 
-### 5.2 Get job salaries
+### 6.2 Get job salaries
 
 Get salary ranges for jobs, use `/v2/salary/titles` to get a list of valid job titles.
 
@@ -1081,9 +1287,9 @@ Get salary ranges for jobs, use `/v2/salary/titles` to get a list of valid job t
 ```
 
 
-## 6 Job search Bing
+## 7 Job search Bing
 
-### 6.1 Search Bing jobs
+### 7.1 Search Bing jobs
 
 Get a list of jobs, use the `/v2/bing/get` for more information on a specific job.
 
@@ -1202,7 +1408,7 @@ parameters are present.
 
 
 
-### 6.2 Get Bing job details
+### 7.2 Get Bing job details
 
 Get job details by its ID, use the `/v2/bing/search` endpoint to search for jobs and get valid IDs.
 
@@ -1248,7 +1454,7 @@ Get job details by its ID, use the `/v2/bing/search` endpoint to search for jobs
 
 
 
-## 7 Errors and warnings
+## 8 Errors and warnings
 
 There are two types of possible issues, either you have an error, then nothing will be returned, except the error, or
 you have warnings then the result will be returned, but also some warnings will be set.
@@ -1259,7 +1465,7 @@ The fields **hasError** and **hasWarning** in the response indicate whether the 
 - **hasWarning**: This field is `true` if the response contains any warnings. If set to `false`, the response has no
   warnings.
 
-### 7.1 Errors
+### 8.1 Errors
 
 #### Common error Codes
 
@@ -1300,7 +1506,7 @@ The fields **hasError** and **hasWarning** in the response indicate whether the 
 }
 ```
 
-### 7.2 Warnings
+### 8.2 Warnings
 
 #### Common warning Codes
 
